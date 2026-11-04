@@ -21,9 +21,10 @@ export const SKILL_LIMITS = { fileSize: 256 * 1024, total: 2 * 1024 * 1024, file
 // API-doc skills win a name clash on the MCP server. data-fair serves each platform service's
 // API-doc skills as `<serviceId>-<name>` and generates editor skills from the `<serviceId>_` tool
 // prefixes (data-fair api/contract/platform-api-docs.ts PlatformServiceId, openapi-mcp
-// src/skills.ts editorSkill): the exact names known today, then every platform namespace.
-export const RESERVED_NAMES = ['datafair-workflow', 'portals-pages', 'portals-config']
-export const RESERVED_PREFIXES = ['datafair-', 'sd-', 'metrics-', 'events-', 'registry-']
+// src/skills.ts editorSkill): the exact names known today, then every platform namespace. The
+// portals names are pinned by portals tests/fixtures/agent-surface.json.
+export const RESERVED_NAMES = ['datafair-workflow', 'portals-pages', 'portals-config', 'portals-page-config', 'portals-portal-config']
+export const RESERVED_PREFIXES = ['datafair-', 'sd-', 'metrics-', 'events-', 'registry-', 'portals-']
 const EVALS_DIR = 'evals'
 
 const SERVED_EXTENSIONS = ['.md', '.json', '.yaml', '.yml', '.csv', '.txt']

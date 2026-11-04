@@ -41,8 +41,8 @@ const expectError = async (name: string, substring: string, dir = 'foo') => {
 
 test('exports the limits, reserved names and reserved prefixes', () => {
   assert.deepEqual(SKILL_LIMITS, { fileSize: 262144, total: 2097152, files: 100 })
-  assert.deepEqual([...RESERVED_NAMES].sort(), ['datafair-workflow', 'portals-config', 'portals-pages'])
-  assert.deepEqual([...RESERVED_PREFIXES].sort(), ['datafair-', 'events-', 'metrics-', 'registry-', 'sd-'])
+  assert.deepEqual([...RESERVED_NAMES].sort(), ['datafair-workflow', 'portals-config', 'portals-page-config', 'portals-pages', 'portals-portal-config'])
+  assert.deepEqual([...RESERVED_PREFIXES].sort(), ['datafair-', 'events-', 'metrics-', 'portals-', 'registry-', 'sd-'])
 })
 
 test('valid skill has no error', async () => {
@@ -64,21 +64,21 @@ test('a reference linking references/a.md resolves', async () => {
   assert.deepEqual(await errorsOf(fixture('root-relative-link')), [])
 })
 
-for (const name of ['datafair-workflow', 'portals-config']) {
+for (const name of ['datafair-workflow', 'portals-config', 'portals-page-config']) {
   test(`the served API-doc name ${name} is refused`, () => withSkill(name, async () => {}, async root => {
     const errors = await errorsOf(root, name)
     assert.ok(errors.some(e => e.includes(`"${name}" is reserved`)), JSON.stringify(errors))
   }))
 }
 
-for (const name of ['datafair-foo', 'sd-login', 'metrics-report', 'events-feed', 'registry-skill']) {
+for (const name of ['datafair-foo', 'sd-login', 'metrics-report', 'events-feed', 'registry-skill', 'portals-gallery']) {
   test(`a name in a platform namespace (${name}) is refused`, () => withSkill(name, async () => {}, async root => {
     const errors = await errorsOf(root, name)
     assert.ok(errors.some(e => e.includes('reserved') && e.includes(`"${name.slice(0, name.indexOf('-') + 1)}"`)), JSON.stringify(errors))
   }))
 }
 
-for (const name of ['portals-guide', 'sdk-tools', 'datafairy']) {
+for (const name of ['portal-guide', 'sdk-tools', 'datafairy']) {
   test(`a name outside the platform namespaces (${name}) is accepted`, () => withSkill(name, async () => {}, async root => {
     assert.deepEqual(await errorsOf(root, name), [])
   }))

@@ -7,6 +7,11 @@ description: >-
   and the visual review after publishing. Triggers: home page, landing page, beautiful page, page
   layout, hero, card grid, FAQ page, "belle page", "mise en page", "page d'accueil", "page
   harmonieuse", "rendu visuel".
+metadata:
+  tools: >-
+    portals_create_page portals_create_page_on_portals portals_update_page
+    portals_page_config_setData portals_page_config_setFieldValue portals_page_config_editArray
+    portals_page_config_saveForm portals_upload_image
 ---
 
 # Portal page design
@@ -60,6 +65,11 @@ Fetch the portal's published configuration (see `portals-config`) and note:
 | breadcrumbs position | whether the portal draws breadcrumbs, and where |
 | allowed frame sources | which external domains an `iframe` block may show |
 
+Two lookups the editor tools can't do for you today: they offer no suggestions for a page's group
+or for the portal's topics, and a link picker suggests no page. Take groups from
+`portals_list_groups`, topics from the portal configuration, and the URL or id of a page to link
+from `portals_list_pages`.
+
 Also note whether the page itself is full width (`fluid` in the page configuration) and whether it
 has a table of contents.
 
@@ -81,7 +91,14 @@ Avoid unless the content demands it:
 - 01/02/03 numbers on content that is not a sequence: a structural marker must encode a real fact.
 
 Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
-rest quiet. Then build the blocks with `portals-pages`, publish, and review.
+rest quiet. Then build the blocks with `portals-pages`, save the draft, and review.
+
+## Who publishes
+
+Making a page live is a separate permission from preparing it. Without the publication tools
+(`portals_publish_page`, `portals_attach_page_to_portals`, `portals_request_page_publication`),
+prepare the page as a saved draft, tell the user it is ready, and hand publication to a person who
+can publish. With them, publish only when the user asked for it.
 
 ## Choose the layouts
 
@@ -118,11 +135,12 @@ and the minimal theme check are in
 
 ## Review after publishing
 
-A page is not done when it validates; it is done when it looks right. Capture it on desktop
+A page is not done when it validates; it is done when it looks right. Once it is published, capture
+it on desktop
 (1440 px) and on mobile, check hierarchy, rhythm, overflow and contrast in at least `default` and
 `dark`, then read it as a hurried visitor. The checklist is
-[references/review.md](references/review.md). If you can't capture the page yourself, give the user
-that checklist and ask what they see.
+[references/review.md](references/review.md). If you can't capture the page yourself, or a person
+publishes it, give the user that checklist and ask what they see.
 
 ## Examples
 

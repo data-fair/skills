@@ -12,13 +12,16 @@ served by the data-fair MCP server. An agent reads `SKILL.md` first, then the fi
 - [ ] The directory name and the frontmatter `name` are equal: lowercase words joined by `-`, at
       most 64 characters, not an API-doc skill name. The MCP server serves those under the
       service's namespace, and an API-doc skill wins a clash, so the check refuses the names
-      served today (`datafair-workflow`, `portals-pages`, `portals-config`) and any name starting
-      with a platform namespace: `datafair-`, `sd-`, `metrics-`, `events-`, `registry-` (editor
-      skills are generated under the same prefixes).
+      served today (`datafair-workflow`, `portals-pages`, `portals-config`, `portals-page-config`,
+      `portals-portal-config`) and any name starting with a platform namespace: `datafair-`, `sd-`,
+      `metrics-`, `events-`, `registry-`, `portals-` (editor skills are generated under the same
+      prefixes).
 - [ ] `description`: what task it serves, then trigger phrases; short (it enters every turn's
       skills index), 1024 characters at most.
 - [ ] `metadata.tools` (optional): space-separated platform tool names; the server hides the skill
-      from a caller who can use none of them. Leave it out until the tool names are final.
+      from a caller who can use none of them. Leave it out until the tool names are final. List the
+      tools that do the skill's job (the write tools of a design skill), not the read tools, so a
+      read-only caller isn't offered a skill it can't apply.
 - [ ] `package.json`: name `@data-fair/skill-<name>`, a semver `version`, not private, no
       `dependencies`, `files` listing `SKILL.md` and every top directory of the skill.
 - [ ] Nothing else in the skill directory besides `package.json`: no README, no dotfile, no
