@@ -1,0 +1,10 @@
+{
+  "name": "@data-fair/skill-b",
+  "version": "1.0.0",
+  "description": "fixture",
+  "files": [
+    "SKILL.md",
+    "references",
+    "examples"
+  ]
+}
