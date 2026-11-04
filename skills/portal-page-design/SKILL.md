@@ -1,0 +1,137 @@
+---
+name: portal-page-design
+description: >-
+  Use when composing or reviewing a content page on a Data Fair portal (portals v2): deciding what
+  the page is for, choosing a layout (hero, contrasted sections, card grids, two columns, FAQ, call
+  to action, diagram or embedded application), rhythm, widths, title hierarchy, theme-safe colors,
+  and the visual review after publishing. Triggers: home page, landing page, beautiful page, page
+  layout, hero, card grid, FAQ page, "belle page", "mise en page", "page d'accueil", "page
+  harmonieuse", "rendu visuel".
+---
+
+# Portal page design
+
+How to compose a content page that looks finished on a Data Fair portal (portals v2), often for a
+user who is not a designer and will judge the result on screen. You can't see the page while you
+compose it, so this skill gives you the decisions and the real values; check the result after
+publishing.
+
+## Scope
+
+This skill decides **what** goes on the page and **how it is arranged**. It never gives a block's
+fields or an API call:
+
+- for the fields of every block, the page configuration and how to save and publish a page, read
+  the `portals-pages` skill;
+- for the portal's theme, header, navigation, breadcrumbs and allowed frame sources, read the
+  `portals-config` skill.
+
+Block types are named here (`banner`, `responsive-grid`, `card`, `two-columns`,
+`expansion-panels`, `title`, `text`, `button`, `application`, `mermaid`…); look up their fields in
+`portals-pages` before writing them.
+
+## What a page can and can't decide
+
+The look belongs to the portal, not to the page:
+
+- **Theme tokens only.** Every color is a token (`primary`, `secondary`, `accent`, `info`,
+  `success`, `warning`, `error`, and for backgrounds also `surface`, `surface-inverse`,
+  `background`). No hex value, no font, no CSS: the portal's fonts apply everywhere.
+- **Markdown is sanitized.** No `style`, no class, no inline iframe. There is no workaround: use a
+  block.
+- **Four themes.** A visitor may see the page in `default`, `dark`, `hc` (high contrast) or
+  `hc-dark`, and the portal may change its colors later. Tokens adapt; nothing else would.
+
+So the design is made of composition, rhythm, hierarchy, images and content. Recipes from other
+contexts (signature fonts, gradients, animations) don't apply.
+
+## Read the portal before composing
+
+Fetch the portal's published configuration (see `portals-config`) and note:
+
+| Setting | Why it matters |
+| --- | --- |
+| header, and whether it shows the portal title | if it does, the layout already renders the page's `<h1>`: your page title takes the `h2` tag |
+| the home page header variant | the home may use a different header than other pages |
+| theme colors and fonts | the mood: a saturated `primary` hero suits some portals, not all |
+| `defaults` (cards and buttons) | cards and buttons inherit elevation, rounding and density from it; don't override them |
+| the links style | how markdown links already look |
+| breadcrumbs position | whether the portal draws breadcrumbs, and where |
+| allowed frame sources | which external domains an `iframe` block may show |
+
+Also note whether the page itself is full width (`fluid` in the page configuration) and whether it
+has a table of contents.
+
+## Method: two passes
+
+**Pass 1, the page's single job.** Answer in three lines: who reads this page, what they must
+understand in 30 seconds, what the final action is. A course page, a reference page and a showcase
+page are not composed the same way. If you can't answer, ask the user before composing.
+
+**Pass 2, the outline.** List the sections, one line each. Then ask the anti-template question:
+*could another page of this portal take exactly this structure?* If yes, replace at least one
+section with a composition dictated by this page's content: a diagram as the centrepiece, a
+sequence of steps, a map beside the text, a real listing, an embedded application.
+
+Avoid unless the content demands it:
+
+- centered title + intro + paragraphs + one button, with no relief anywhere;
+- a grid of three identical cards because three looks nice;
+- 01/02/03 numbers on content that is not a sequence: a structural marker must encode a real fact.
+
+Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
+rest quiet. Then build the blocks with `portals-pages`, publish, and review.
+
+## Choose the layouts
+
+| The content is… | Use | Blocks |
+| --- | --- | --- |
+| the portal's promise, on the home page | hero | full-width `banner` on a color, or a banner `image` |
+| a page title with context | header band with breadcrumbs | `banner` + `breadcrumbs` + `title` + `text` |
+| a change of topic in a long page | contrasted section | full-width `banner` on `surface` |
+| 2 to 6 parallel entry points or pillars | card grid | `responsive-grid` of `card` |
+| a text with key facts or a side note | two columns | `two-columns` with an inset `card` |
+| questions and answers, optional details | FAQ | `expansion-panels`, closed |
+| a dated or ordered list of items | editorial listing | `text` lines + `divider`, or a list block |
+| a process or an architecture | diagram centrepiece | `mermaid` |
+| data people should explore | embedded application | `application` (same instance) or `iframe` |
+| the one thing the visitor should do | call to action | one `button`, or a filled link `card` |
+
+The recipes, what to avoid in each, and the rhythm and width values are in
+[references/layouts.md](references/layouts.md). Read it before composing the outline into blocks.
+
+## Hierarchy in one paragraph
+
+One `<h1>` per page. The title's visual size and its HTML tag are set separately: pick the size for
+the look and the tag for the outline. Sections are H2, subsections and card titles H3, never a jump
+from H2 to H4. Anchor every H2 and H3 so the table of contents builds itself. Use `title` blocks,
+never markdown `#` headings inside a `text`. The size scale is in `references/layouts.md`.
+
+## Themes and contrast
+
+A colored background (`banner`, `card`) sets the matching readable text color itself: never
+recolor the titles inside it. Colored titles on a neutral background are the one recommended
+accent, used sparingly. Prefer semantic alert types to free colors. The rules, the diagram colors
+and the minimal theme check are in
+[references/themes-and-contrast.md](references/themes-and-contrast.md).
+
+## Review after publishing
+
+A page is not done when it validates; it is done when it looks right. Capture it on desktop
+(1440 px) and on mobile, check hierarchy, rhythm, overflow and contrast in at least `default` and
+`dark`, then read it as a hurried visitor. The checklist is
+[references/review.md](references/review.md). If you can't capture the page yourself, give the user
+that checklist and ask what they see.
+
+## Examples
+
+Page configurations to start from, each with a `$comment` saying what it illustrates. Remove the
+`$comment`, give every block a fresh `uuid`, replace the placeholder text and links, and check the
+fields with `portals-pages` before writing.
+
+- [examples/home-with-hero.json](examples/home-with-hero.json): a home page with a hero, a
+  contrasted section holding a 3-column card grid, and a single call to action.
+- [examples/thematic-page.json](examples/thematic-page.json): a header band with breadcrumbs,
+  anchored H2 sections, two columns with an inset card, an embedded application.
+- [examples/faq-page.json](examples/faq-page.json): a title, an intro and closed
+  `expansion-panels`.

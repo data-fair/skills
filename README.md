@@ -8,3 +8,6 @@ Low-level API skills stay in the services' API docs, not here.
 
 | Skill | Description |
 | --- | --- |
+| [`portal-page-design`](skills/portal-page-design/SKILL.md) | Compose and review a good-looking content page on a portals v2 portal: layouts, rhythm, hierarchy, theme-safe colors, visual review. No `metadata.tools` yet: the portals tool names aren't final. |
+
+To write a skill, read [docs/authoring.md](docs/authoring.md).

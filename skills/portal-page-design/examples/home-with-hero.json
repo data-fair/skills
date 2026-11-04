@@ -1,0 +1,124 @@
+{
+  "$comment": "A home page: a full-width hero on primary that carries the page's h1 (switch the hero title's tag to h2 if the portal header shows the portal title), a contrasted surface section with a 3-column grid of linked cards that follow the portal's defaults, and a single call to action. Remove this $comment, give every block a fresh uuid and replace the placeholder text before writing the page.",
+  "title": "Home",
+  "elements": [
+    {
+      "type": "banner",
+      "uuid": "hero0001",
+      "fullWidth": true,
+      "mb": 0,
+      "pt": 10,
+      "pb": 10,
+      "background": { "color": "primary" },
+      "children": [
+        {
+          "type": "title",
+          "uuid": "hero0002",
+          "content": "Open data for the territory",
+          "titleSize": "h2",
+          "titleTag": "h1",
+          "centered": true,
+          "bold": true
+        },
+        {
+          "type": "text",
+          "uuid": "hero0003",
+          "content": "Find, explore and download the public data of the territory, ready to reuse.",
+          "centered": true,
+          "mb": 0
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "uuid": "sect0001",
+      "fullWidth": true,
+      "mb": 8,
+      "pt": 10,
+      "pb": 10,
+      "background": { "color": "surface" },
+      "children": [
+        {
+          "type": "title",
+          "uuid": "sect0002",
+          "content": "Where to start",
+          "titleSize": "h4",
+          "titleTag": "h2",
+          "centered": true,
+          "line": { "position": "bottom-small", "color": "primary" }
+        },
+        {
+          "type": "responsive-grid",
+          "uuid": "grid0001",
+          "columns": 3,
+          "gutter": "default",
+          "align": "stretch",
+          "mb": 0,
+          "children": [
+            {
+              "type": "card",
+              "uuid": "card0001",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": { "type": "standard", "subtype": "datasets" },
+              "hover": { "effects": ["border", "titleUnderlineAnimated"], "color": "primary" },
+              "children": [
+                { "type": "title", "uuid": "card0002", "content": "Browse the datasets", "titleSize": "h6", "titleTag": "h3" },
+                { "type": "text", "uuid": "card0003", "content": "Search the catalog by topic, keyword or producer, and download in open formats.", "mb": 0 }
+              ],
+              "actions": []
+            },
+            {
+              "type": "card",
+              "uuid": "card0004",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": { "type": "standard", "subtype": "applications" },
+              "hover": { "effects": ["border", "titleUnderlineAnimated"], "color": "primary" },
+              "children": [
+                { "type": "title", "uuid": "card0005", "content": "See the visualizations", "titleSize": "h6", "titleTag": "h3" },
+                { "type": "text", "uuid": "card0006", "content": "Maps and charts built on the data, to understand it without a spreadsheet.", "mb": 0 }
+              ],
+              "actions": []
+            },
+            {
+              "type": "card",
+              "uuid": "card0007",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": { "type": "standard", "subtype": "news-catalog" },
+              "hover": { "effects": ["border", "titleUnderlineAnimated"], "color": "primary" },
+              "children": [
+                { "type": "title", "uuid": "card0008", "content": "Follow the news", "titleSize": "h6", "titleTag": "h3" },
+                { "type": "text", "uuid": "card0009", "content": "New datasets, updates and events around the portal.", "mb": 0 }
+              ],
+              "actions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "uuid": "cta00001",
+      "content": "A dataset is missing?",
+      "titleSize": "h5",
+      "titleTag": "h2",
+      "centered": true
+    },
+    {
+      "type": "text",
+      "uuid": "cta00002",
+      "content": "Tell us what you need: requests guide what we publish next.",
+      "centered": true
+    },
+    {
+      "type": "button",
+      "uuid": "cta00003",
+      "centered": true,
+      "mb": 0,
+      "usePortalConfig": true,
+      "link": { "type": "standard", "subtype": "contact", "title": "Suggest a dataset" }
+    }
+  ]
+}
