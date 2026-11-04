@@ -66,7 +66,7 @@ docs/
     `workflow` and its siblings.
   - The check script holds the list of known API-doc names.
 - **`package.json`.** The name is `@data-fair/skill-<name>`. The artefact id the registry computes is
-  `data-fair-skill-<name>-<major>`.
+  `@data-fair-skill-<name>-<major>` (`/` becomes `-`, the `@` stays).
 - **`description`.**
   - At most 1024 characters.
   - Written for an agent deciding whether the skill applies: what task it serves, then trigger phrases.
