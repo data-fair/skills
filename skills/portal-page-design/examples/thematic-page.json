@@ -151,7 +151,11 @@
       "type": "button",
       "uuid": "sect0006",
       "mb": 0,
-      "usePortalConfig": true,
+      "usePortalConfig": false,
+      "config": {
+        "color": "primary",
+        "variant": "default"
+      },
       "link": {
         "type": "standard",
         "subtype": "datasets",

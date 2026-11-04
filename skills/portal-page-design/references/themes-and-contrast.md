@@ -26,7 +26,10 @@ something (`error` is not a red decoration).
   recommended accent. Use it for section titles of one level, not for everything: an accent
   everywhere accents nothing.
 - **One colored band per page, rarely two.** Several saturated sections compete with each other
-  and with the header. Use `surface` for the others.
+  and with the header. Use `surface` for the others, knowing it is a very soft break: white on a
+  near-white page in `default`, and identical to the page background in `hc` and `hc-dark`. A
+  `surface` band never carries the structure alone: its section title (with a line under it) or a
+  `divider` does.
 - **Semantic alerts.** Prefer the alert types (`info`, `success`, `warning`, `error`), whose
   contrast the theme handles, to a free-colored alert.
 - **Text on images.** Text over a background image needs a tint of a theme color over the image,

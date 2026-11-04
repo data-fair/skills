@@ -22,7 +22,7 @@ they see; don't claim the page looks right.
    and applications, grid cards with uneven text. Nothing scrolls sideways on mobile.
 4. **Contrast.** In `default` and `dark` at least, all four themes if you can: colored titles on
    colored backgrounds, text over images, alerts, logos and diagrams with their own background (see
-   `themes-and-contrast.md`).
+   `references/themes-and-contrast.md`).
 5. **Content.** Links work and say where they go; embedded applications show for an anonymous
    visitor; images have an alternative text or are marked decorative; placeholder text is gone.
 6. **The hurried visitor.** Read the first screen only, as someone who will leave in ten seconds:

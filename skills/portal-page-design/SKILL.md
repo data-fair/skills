@@ -55,6 +55,7 @@ Fetch the portal's published configuration (see `portals-config`) and note:
 | the home page header variant | the home may use a different header than other pages |
 | theme colors and fonts | the mood: a saturated `primary` hero suits some portals, not all |
 | `defaults` (cards and buttons) | cards and buttons inherit elevation, rounding and density from it; don't override them |
+| the navigation button style | a `button` follows it; with none defined, a `button` reads as plain text unless you give it its own filled style |
 | the links style | how markdown links already look |
 | breadcrumbs position | whether the portal draws breadcrumbs, and where |
 | allowed frame sources | which external domains an `iframe` block may show |
@@ -86,16 +87,16 @@ rest quiet. Then build the blocks with `portals-pages`, publish, and review.
 
 | The content is… | Use | Blocks |
 | --- | --- | --- |
-| the portal's promise, on the home page | hero | full-width `banner` on a color, or a banner `image` |
+| the portal's promise, on the home page | hero | full-width `banner` on a color, or an `image` block in banner mode |
 | a page title with context | header band with breadcrumbs | `banner` + `breadcrumbs` + `title` + `text` |
-| a change of topic in a long page | contrasted section | full-width `banner` on `surface` |
+| a change of topic in a long page | contrasted section | full-width `banner` on `surface`, opened by a lined title |
 | 2 to 6 parallel entry points or pillars | card grid | `responsive-grid` of `card` |
 | a text with key facts or a side note | two columns | `two-columns` with an inset `card` |
 | questions and answers, optional details | FAQ | `expansion-panels`, closed |
 | a dated or ordered list of items | editorial listing | `text` lines + `divider`, or a list block |
 | a process or an architecture | diagram centrepiece | `mermaid` |
 | data people should explore | embedded application | `application` (same instance) or `iframe` |
-| the one thing the visitor should do | call to action | one `button`, or a filled link `card` |
+| the one thing the visitor should do | call to action | a filled linked `card` on a home or landing page, a `button` elsewhere |
 
 The recipes, what to avoid in each, and the rhythm and width values are in
 [references/layouts.md](references/layouts.md). Read it before composing the outline into blocks.
@@ -131,13 +132,17 @@ carries the page's `<h1>` in its first title: if the portal header shows the por
 that title's tag to `h2`.
 
 - [examples/home-with-hero.json](examples/home-with-hero.json): a home page. A full-width hero on
-  `primary` with the page title, a full-width `surface` section with a 3-column grid of linked
-  cards that follow the portal's `defaults`, then a single call to action.
+  `primary` with the page title, a full-width `surface` section opened by a lined section title
+  (the band itself is a very soft break, invisible in high contrast) with a 3-column grid of linked
+  cards that follow the portal's `defaults`, then the main action as a filled linked card on
+  `primary`, alone in a centered 2-column grid.
 - [examples/thematic-page.json](examples/thematic-page.json): an inner page. The portal's
-  breadcrumbs are hidden and a `breadcrumbs` block opens a `surface` header band; anchored H2
-  sections build the table of contents; `two-columns` puts the text beside an inset card; an
-  `application` block is the centrepiece (its id and slug are placeholders: use a real public
-  application of the same instance).
+  breadcrumbs are hidden and a `breadcrumbs` block opens a `surface` header band whose lined title
+  carries the structure; anchored H2 sections build the table of contents; `two-columns` puts the
+  text beside an inset card; an `application` block is the centrepiece (its id and slug are
+  placeholders: use a real public application of the same instance). The closing `button` has its
+  own filled `primary` style so it shows on any portal: switch it back to the portal's style if
+  the portal defines a navigation button style.
 - [examples/faq-page.json](examples/faq-page.json): a title, a short intro, then
   `expansion-panels` closed by default, several openable at once, one question per panel. Group a
   long FAQ under anchored H2 titles, one panels block per group.

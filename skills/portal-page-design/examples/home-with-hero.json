@@ -179,16 +179,39 @@
       "centered": true
     },
     {
-      "type": "button",
+      "type": "responsive-grid",
       "uuid": "cta00003",
+      "columns": 2,
+      "gutter": "default",
       "centered": true,
       "mb": 0,
-      "usePortalConfig": true,
-      "link": {
-        "type": "standard",
-        "subtype": "contact",
-        "title": "Suggest a dataset"
-      }
+      "children": [
+        {
+          "type": "card",
+          "uuid": "cta00004",
+          "contentAlign": "center",
+          "mb": 0,
+          "link": {
+            "type": "standard",
+            "subtype": "contact"
+          },
+          "background": {
+            "color": "primary"
+          },
+          "children": [
+            {
+              "type": "title",
+              "uuid": "cta00005",
+              "content": "Suggest a dataset",
+              "titleSize": "h6",
+              "titleTag": "h3",
+              "centered": true,
+              "bold": true
+            }
+          ],
+          "actions": []
+        }
+      ]
     }
   ]
 }

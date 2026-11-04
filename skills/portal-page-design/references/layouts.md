@@ -75,12 +75,13 @@ stacks on mobile.
 
 When: the home page, or a landing page whose promise must be read before scrolling.
 
-- A full-width `banner` on a theme color (`primary` for a statement, `surface` for a quiet one),
-  generous padding (40 px, steps 10), a centered title and one short subtitle: who it is for, what
-  they find. Full width only takes effect at the root of the page; the background spans the
-  screen, the content stays in the container.
-- Image variant: a banner `image` (wide, cropped to 320 to 480 px high, loaded with high priority,
-  marked decorative if it carries no information).
+- A full-width `banner` on a theme color (`primary` for a statement), generous padding (40 px,
+  steps 10), a centered title and one short subtitle: who it is for, what they find. Full width
+  only takes effect at the root of the page; the background spans the screen, the content stays in
+  the container. A hero on `surface` barely stands out from the page (see the contrasted section
+  below): use it only when the title alone is meant to carry the opening.
+- Image variant: an `image` block in banner mode (wide, cropped to 320 to 480 px high, loaded with
+  high priority, marked decorative if it carries no information).
 - Avoid: a paragraph in the hero, two buttons side by side, recoloring the hero's titles.
 
 ### Header band with breadcrumbs
@@ -95,10 +96,13 @@ the `title` (tagged `h1`, or `h2` if the header shows the portal title) and a on
 
 When: a long page changes topic, or a group of cards needs a frame.
 
-A full-width `banner` on `surface` (or `background`) gives a soft break without leaving the
-palette; `primary` or `accent` is for one manifest section, not several. A band can overlap its
-neighbours to create depth; use it once. Don't stack margin on top of a band's padding: the gaps
-add up.
+A full-width `banner` on `surface` (or `background`) stays in the palette, but the break is very
+soft: in the default theme `surface` is white on a near-white page, and in high contrast (`hc` and
+`hc-dark`) the two tokens are identical, so the band disappears. Never let the band alone carry the
+structure: open the section with a title with a line under it (or close the previous one with a
+`divider`), so the change of topic reads in every theme. `primary` or `accent` is for one manifest
+section, not several. A band can overlap its neighbours to create depth; use it once. Don't stack
+margin on top of a band's padding: the gaps add up.
 
 ### Card grid
 
@@ -146,7 +150,7 @@ When: the page explains a process, a flow or an architecture.
 - The diagram is scaled down to the column width, and its text with it: prefer a top-to-bottom
   flow, keep labels to 1 to 3 words per line, and aim for a natural width of about 750 px at most.
   A taller diagram is fine, the page scrolls.
-- For the colors, see `themes-and-contrast.md`.
+- For the colors, see `references/themes-and-contrast.md`.
 
 ### Embedded application
 
@@ -165,8 +169,13 @@ When: always ask what the final action is; give it one place.
 
 - One primary call to action per page, labelled with a verb ("Download the data", "Contact us"),
   never "Click here".
-- A `button` that follows the portal's button style is the default; if the portal defines no button
-  style, give it an explicit `primary` style instead, or it renders as plain text.
-- The `button` block stays small. For a page's main action, use a filled, linked `card` (on
-  `primary`, centered title with an icon) in a 2-column grid: half the width keeps the label on one
-  line.
+- **The main action of a home or landing page is a filled, linked `card`**: background `primary`,
+  the verb label as a centered title (an icon before it if you have one), alone in a 2-column
+  `responsive-grid` that centers its incomplete row. Half the width keeps the label on one line and
+  the whole card is clickable. One such card per page.
+- **Everything else is a `button`**: the main action of an inner page, or a modest secondary
+  action. The `button` block stays small. By default it follows the portal's navigation button
+  style; a portal that defines no such style (read its configuration first, see `portals-config`)
+  renders it as a neutral button on the surface color, which reads as plain text. In that case
+  turn off the portal style on this button (`usePortalConfig` off) and give it its own filled
+  `primary` style.
