@@ -79,7 +79,8 @@ docs/
 - **References.** `SKILL.md` points to its files by relative path (`references/composition.md`), and
   the agents' `read_skill` resolves those paths. It points to other skills by name ("for the block
   fields, read the `portals-pages` skill").
-- **Language.** One per package (open question, see below).
+- **Language.** English, for every skill (decided on 2026-11-04: the agents handle it fine whatever
+  the user's language). French sources are translated as they are rewritten.
 
 ## House rules check (my call)
 
@@ -155,9 +156,7 @@ A generic playbook for composing a good portal page. The name is my call, distin
 
 ## Open, to settle together
 
-1. **Language of the skills.** The sources are French and most users are, but the API-doc skills,
-   tool descriptions and external MCP clients may be in English. A package has one language.
-2. **Validation.** How a page-design skill is judged: the transcript, the final page configuration,
+1. **Validation.** How a page-design skill is judged: the transcript, the final page configuration,
    or screenshots of the rendered page in a portals dev environment. How it is compared with a
    without-skill baseline. What gates a release.
 
