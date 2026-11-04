@@ -125,13 +125,19 @@ that checklist and ask what they see.
 
 ## Examples
 
-Page configurations to start from, each with a `$comment` saying what it illustrates. Remove the
-`$comment`, give every block a fresh `uuid`, replace the placeholder text and links, and check the
-fields with `portals-pages` before writing.
+Page configurations that validate as they are. Before writing one, give every block a fresh
+`uuid`, replace the placeholder text and links, and check the fields with `portals-pages`. Each
+carries the page's `<h1>` in its first title: if the portal header shows the portal title, switch
+that title's tag to `h2`.
 
-- [examples/home-with-hero.json](examples/home-with-hero.json): a home page with a hero, a
-  contrasted section holding a 3-column card grid, and a single call to action.
-- [examples/thematic-page.json](examples/thematic-page.json): a header band with breadcrumbs,
-  anchored H2 sections, two columns with an inset card, an embedded application.
-- [examples/faq-page.json](examples/faq-page.json): a title, an intro and closed
-  `expansion-panels`.
+- [examples/home-with-hero.json](examples/home-with-hero.json): a home page. A full-width hero on
+  `primary` with the page title, a full-width `surface` section with a 3-column grid of linked
+  cards that follow the portal's `defaults`, then a single call to action.
+- [examples/thematic-page.json](examples/thematic-page.json): an inner page. The portal's
+  breadcrumbs are hidden and a `breadcrumbs` block opens a `surface` header band; anchored H2
+  sections build the table of contents; `two-columns` puts the text beside an inset card; an
+  `application` block is the centrepiece (its id and slug are placeholders: use a real public
+  application of the same instance).
+- [examples/faq-page.json](examples/faq-page.json): a title, a short intro, then
+  `expansion-panels` closed by default, several openable at once, one question per panel. Group a
+  long FAQ under anchored H2 titles, one panels block per group.

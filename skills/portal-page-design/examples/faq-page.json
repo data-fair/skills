@@ -1,5 +1,4 @@
 {
-  "$comment": "An FAQ page: the page title (tagged h1; switch it to h2 if the portal header shows the portal title), a short intro, then expansion-panels closed by default with several openable at once, one question per panel. Group a long FAQ under anchored H2 titles, one expansion-panels block per group. Remove this $comment, give every block a fresh uuid and replace the placeholder text before writing the page.",
   "title": "Frequently asked questions",
   "elements": [
     {
@@ -24,25 +23,45 @@
         {
           "title": "Can I reuse the data for a commercial project?",
           "children": [
-            { "type": "text", "uuid": "faq00004", "content": "Yes. Each dataset states its license on its page; most allow any reuse, provided you cite the source.", "mb": 0 }
+            {
+              "type": "text",
+              "uuid": "faq00004",
+              "content": "Yes. Each dataset states its license on its page; most allow any reuse, provided you cite the source.",
+              "mb": 0
+            }
           ]
         },
         {
           "title": "How often is the data updated?",
           "children": [
-            { "type": "text", "uuid": "faq00005", "content": "It depends on the dataset: the update frequency and the date of the last update are shown on each dataset page.", "mb": 0 }
+            {
+              "type": "text",
+              "uuid": "faq00005",
+              "content": "It depends on the dataset: the update frequency and the date of the last update are shown on each dataset page.",
+              "mb": 0
+            }
           ]
         },
         {
           "title": "Which formats can I download?",
           "children": [
-            { "type": "text", "uuid": "faq00006", "content": "Tables are available in CSV and Excel, geographic data also in GeoJSON. Every dataset can be queried through the API.", "mb": 0 }
+            {
+              "type": "text",
+              "uuid": "faq00006",
+              "content": "Tables are available in CSV and Excel, geographic data also in GeoJSON. Every dataset can be queried through the API.",
+              "mb": 0
+            }
           ]
         },
         {
           "title": "How do I report an error in a dataset?",
           "children": [
-            { "type": "text", "uuid": "faq00007", "content": "Use the contact form and give the dataset name and the line concerned: the producer is notified.", "mb": 0 }
+            {
+              "type": "text",
+              "uuid": "faq00007",
+              "content": "Use the contact form and give the dataset name and the line concerned: the producer is notified.",
+              "mb": 0
+            }
           ]
         }
       ]
