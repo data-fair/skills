@@ -48,7 +48,8 @@ skills/<name>/
   SKILL.md                frontmatter + body
   references/…md          longer material the body points to
   examples/…json          configurations to start from
-  evals/                  the skill's own evaluation cases (format decided with the methodology)
+  evals/                  the skill's own evaluation cases (format decided with the methodology),
+                          kept in the directory but never packed nor served (not in "files")
 scripts/
   check-skills.ts         house rules, run in CI and by a pre-commit hook
   publish-skill.sh        pack and upload one skill (see Releasing)
@@ -62,9 +63,11 @@ docs/
 - **`name` in the frontmatter.**
   - Same as the directory: `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 64 characters.
   - Must not clash with an API-doc skill name, because the API-doc skill wins and the registry skill
-    would be dropped. Today that means not `portals-pages`, `portals-config`, or the data-fair
-    `workflow` and its siblings.
-  - The check script holds the list of known API-doc names.
+    would be dropped. data-fair serves a service's API-doc skills as `<serviceId>-<name>` (and
+    generates editor skills under the same prefix), so today that means not `datafair-workflow`,
+    `portals-pages` or `portals-config`, and no name starting with a platform namespace:
+    `datafair-`, `sd-`, `metrics-`, `events-`, `registry-`.
+  - The check script holds the list of known API-doc names and the namespace prefixes.
 - **`package.json`.** The name is `@data-fair/skill-<name>`. The artefact id the registry computes is
   `@data-fair-skill-<name>-<major>` (`/` becomes `-`, the `@` stays).
 - **`description`.**

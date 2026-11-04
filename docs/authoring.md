@@ -10,8 +10,11 @@ served by the data-fair MCP server. An agent reads `SKILL.md` first, then the fi
 - [ ] Generic and business-level: no house style of one organization (Koumoul-specific skills live
       in another repo).
 - [ ] The directory name and the frontmatter `name` are equal: lowercase words joined by `-`, at
-      most 64 characters, not an API-doc skill name (`portals-pages`, `portals-config`,
-      `workflow`…).
+      most 64 characters, not an API-doc skill name. The MCP server serves those under the
+      service's namespace, and an API-doc skill wins a clash, so the check refuses the names
+      served today (`datafair-workflow`, `portals-pages`, `portals-config`) and any name starting
+      with a platform namespace: `datafair-`, `sd-`, `metrics-`, `events-`, `registry-` (editor
+      skills are generated under the same prefixes).
 - [ ] `description`: what task it serves, then trigger phrases; short (it enters every turn's
       skills index), 1024 characters at most.
 - [ ] `metadata.tools` (optional): space-separated platform tool names; the server hides the skill
@@ -22,8 +25,13 @@ served by the data-fair MCP server. An agent reads `SKILL.md` first, then the fi
       symlink, no code.
 - [ ] Served files are `.md`, `.json`, `.yaml`/`.yml`, `.csv` or `.txt`; path segments use
       `[A-Za-z0-9._-]` only; at most 256 KiB per file, 2 MiB and 100 files per skill.
-- [ ] Every relative markdown link resolves to a file of the skill (the check reads links inside
-      code fences too, so don't write example links you don't mean).
+- [ ] Every path is written from the skill root, in `SKILL.md` and in the references alike, in
+      prose and in markdown links: `references/themes-and-contrast.md`, never
+      `themes-and-contrast.md` from inside `references/`. The agents' `read_skill` resolves a
+      relative path from the skill root, whatever file it was read in.
+- [ ] Every relative markdown link resolves, from the skill root, to a served file of the skill
+      (the check reads links inside code fences too, so don't write example links you don't
+      mean).
 
 ## Point to API-doc skills by name, never copy
 
@@ -39,13 +47,34 @@ skills/<name>/
   package.json
   SKILL.md          frontmatter + the playbook, about 150 lines; read first
   references/*.md   one focused topic per file, pointed to from SKILL.md
-  examples/*.json   starting points, each with a "$comment" saying what it illustrates
-  evals/            reserved for the evaluation material
+  examples/*.json   starting points, each described by its line in SKILL.md
+  evals/            the evaluation material: kept here, never packed nor served
 ```
+
+Each example is described by its line in `SKILL.md` (what it illustrates, what to replace) and
+must validate as sent: a page configuration refuses unknown keys, so no `"$comment"` or other
+annotation inside the file.
+
+`evals/` stays out of the package: don't list it in `files`. The check skips it for the
+served-file rules and fails if `npm pack` would include it.
 
 `SKILL.md` must be enough to start: the decisions, then a pointer to each file with when to read
 it. Keep the values an agent can't see for itself (sizes, widths, breakpoints) and drop the
 encyclopedic rest.
+
+## Repository setup
+
+Done once, by a repository admin, before the first publish (the registry's
+`docs/ci-integration.md` has the details and the `gh api` commands):
+
+- GitHub environments `staging` and `production` (**Settings > Environments**).
+- `production` has required reviewers: a tagged publish waits for an approval.
+- Deployment rules: `production` accepts only tags matching `*-v*.*.*`; `staging` accepts only the
+  branch `main`.
+- Each environment holds its own `REGISTRY_API_KEY` secret (an environment secret, never a
+  repository secret): an upload key created by a registry superadmin on that environment's
+  registry (`koumoul.com/registry` for production, `staging-koumoul.com/registry` for staging),
+  restricted to `allowedCategory: skill` and `allowedNamePrefix: @data-fair-skill-`.
 
 ## Release
 

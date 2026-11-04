@@ -33,10 +33,12 @@
 - **Limits.** At most 256 KiB (262144 bytes) per file, 2 MiB (2097152 bytes) per skill and
   100 files per skill. Every file is valid UTF-8.
   - These mirror `data-fair/mcp` `src/registry-skills.ts` `SKILL_LIMITS`.
-- **Reserved names.** API-doc skill names, which win a clash on the MCP server. The list is a constant
-  in the check:
-  - `workflow` (data-fair);
-  - `portals-pages` and `portals-config` (portals, not final).
+- **Reserved names.** API-doc skill names, which win a clash on the MCP server. data-fair serves them
+  namespaced as `<serviceId>-<name>`. Two constants in the check:
+  - the exact served names: `datafair-workflow` (data-fair), `portals-pages` and `portals-config`
+    (portals, not final);
+  - the platform namespace prefixes, also used by the generated editor skills: `datafair-`, `sd-`,
+    `metrics-`, `events-`, `registry-`.
 - **Package name.** `@data-fair/skill-<name>`, not `private`, version semver, no dependencies.
   `files` lists `SKILL.md` and the skill's directories.
 - **Artefact id.** Computed as the registry docs do: the package name with `/` replaced by `-`, then
