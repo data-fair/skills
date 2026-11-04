@@ -1,11 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { checkSkills, RESERVED_NAMES, SKILL_LIMITS } from '../scripts/check-skills.ts'
+import { checkSkills, RESERVED_NAMES, RESERVED_PREFIXES, SKILL_LIMITS } from '../scripts/check-skills.ts'
 
 const exec = promisify(execFile)
 const fixture = (name: string) => join(import.meta.dirname, 'fixtures', name)
@@ -18,14 +18,31 @@ const errorsOf = async (root: string, dir = 'foo') => {
   return result.errors
 }
 
+/** a copy of the valid fixture whose skill is renamed to <name>, with optional edits */
+const withSkill = async (name: string, edit: (dir: string) => Promise<void>, run: (root: string) => Promise<void>) => {
+  const root = await mkdtemp(join(tmpdir(), 'check-skills-'))
+  try {
+    await cp(join(fixture('valid'), 'package.json'), join(root, 'package.json'))
+    const dir = join(root, 'skills', name)
+    await cp(join(fixture('valid'), 'skills/foo'), dir, { recursive: true })
+    await writeFile(join(dir, 'SKILL.md'), `---\nname: "${name}"\ndescription: "A skill used as a test fixture."\n---\n\n# Foo\n\nSee [a](references/a.md).\n`)
+    await writeFile(join(dir, 'package.json'), JSON.stringify({ name: `@data-fair/skill-${name}`, version: '1.0.0', files: ['SKILL.md', 'references', 'examples'] }))
+    await edit(dir)
+    await run(root)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}
+
 const expectError = async (name: string, substring: string, dir = 'foo') => {
   const errors = await errorsOf(fixture(name), dir)
   assert.ok(errors.some(e => e.includes(substring)), `expected an error containing "${substring}", got ${JSON.stringify(errors)}`)
 }
 
-test('exports the limits and reserved names', () => {
+test('exports the limits, reserved names and reserved prefixes', () => {
   assert.deepEqual(SKILL_LIMITS, { fileSize: 262144, total: 2097152, files: 100 })
-  assert.deepEqual([...RESERVED_NAMES].sort(), ['portals-config', 'portals-pages', 'workflow'])
+  assert.deepEqual([...RESERVED_NAMES].sort(), ['datafair-workflow', 'portals-config', 'portals-pages'])
+  assert.deepEqual([...RESERVED_PREFIXES].sort(), ['datafair-', 'events-', 'metrics-', 'registry-', 'sd-'])
 })
 
 test('valid skill has no error', async () => {
@@ -42,6 +59,46 @@ test('nested SKILL.md is an error', () => expectError('nested-skill', 'nested'))
 test('non UTF-8 files are errors', () => expectError('not-utf8', 'UTF-8'))
 test('broken links are errors', () => expectError('broken-link', 'missing.md'))
 test('links escaping the skill are errors', () => expectError('escaping-link', 'outside'))
+test('a link in a reference resolves from the skill root', () => expectError('broken-link', 'references/b.md: link a.md points to a missing file (a.md)'))
+test('a reference linking references/a.md resolves', async () => {
+  assert.deepEqual(await errorsOf(fixture('root-relative-link')), [])
+})
+
+for (const name of ['datafair-workflow', 'portals-config']) {
+  test(`the served API-doc name ${name} is refused`, () => withSkill(name, async () => {}, async root => {
+    const errors = await errorsOf(root, name)
+    assert.ok(errors.some(e => e.includes(`"${name}" is reserved`)), JSON.stringify(errors))
+  }))
+}
+
+for (const name of ['datafair-foo', 'sd-login', 'metrics-report', 'events-feed', 'registry-skill']) {
+  test(`a name in a platform namespace (${name}) is refused`, () => withSkill(name, async () => {}, async root => {
+    const errors = await errorsOf(root, name)
+    assert.ok(errors.some(e => e.includes('reserved') && e.includes(`"${name.slice(0, name.indexOf('-') + 1)}"`)), JSON.stringify(errors))
+  }))
+}
+
+for (const name of ['portals-guide', 'sdk-tools', 'datafairy']) {
+  test(`a name outside the platform namespaces (${name}) is accepted`, () => withSkill(name, async () => {}, async root => {
+    assert.deepEqual(await errorsOf(root, name), [])
+  }))
+}
+
+test('evals/ stays out of the package without error', () => withSkill('foo', async dir => {
+  await mkdir(join(dir, 'evals'))
+  await writeFile(join(dir, 'evals/cases.json'), '[]')
+}, async root => {
+  assert.deepEqual(await errorsOf(root), [])
+}))
+
+test('evals/ listed in files is an error', () => withSkill('foo', async dir => {
+  await mkdir(join(dir, 'evals'))
+  await writeFile(join(dir, 'evals/cases.json'), '[]')
+  await writeFile(join(dir, 'package.json'), JSON.stringify({ name: '@data-fair/skill-foo', version: '1.0.0', files: ['SKILL.md', 'references', 'examples', 'evals'] }))
+}, async root => {
+  const errors = await errorsOf(root)
+  assert.ok(errors.some(e => e.includes('evals')), JSON.stringify(errors))
+}))
 test('README.md is an error', () => expectError('readme', 'README.md'))
 test('package name must match the directory', () => expectError('package-name', 'package.json'))
 test('dependencies are refused', () => expectError('dependencies', 'dependencies'))

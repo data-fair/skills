@@ -1,1 +1,1 @@
-[o](../../other/x.md)
+[o](../other/x.md)

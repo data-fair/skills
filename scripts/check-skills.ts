@@ -5,6 +5,9 @@
 // does. What the server only ignores with a warning (unsupported extension, odd file name, nested
 // SKILL.md, symlink, dotfile, node_modules) is an error here.
 //
+// evals/ holds a skill's evaluation material: it stays in the skill directory but is never packed
+// nor served, so the served-file rules skip it and it must not be listed in "files".
+//
 // Usage: node scripts/check-skills.ts [root] [--only <name>]
 import { execFile } from 'node:child_process'
 import { lstat, readdir, readFile } from 'node:fs/promises'
@@ -15,7 +18,13 @@ import { parse as parseYaml } from 'yaml'
 const exec = promisify(execFile)
 
 export const SKILL_LIMITS = { fileSize: 256 * 1024, total: 2 * 1024 * 1024, files: 100 }
-export const RESERVED_NAMES = ['workflow', 'portals-pages', 'portals-config']
+// API-doc skills win a name clash on the MCP server. data-fair serves each platform service's
+// API-doc skills as `<serviceId>-<name>` and generates editor skills from the `<serviceId>_` tool
+// prefixes (data-fair api/contract/platform-api-docs.ts PlatformServiceId, openapi-mcp
+// src/skills.ts editorSkill): the exact names known today, then every platform namespace.
+export const RESERVED_NAMES = ['datafair-workflow', 'portals-pages', 'portals-config']
+export const RESERVED_PREFIXES = ['datafair-', 'sd-', 'metrics-', 'events-', 'registry-']
+const EVALS_DIR = 'evals'
 
 const SERVED_EXTENSIONS = ['.md', '.json', '.yaml', '.yml', '.csv', '.txt']
 const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -83,16 +92,20 @@ const checkPackageJson = async (dir: string, dirName: string, topDirs: string[],
     for (const wanted of ['SKILL.md', ...topDirs]) {
       if (!pkg.files.includes(wanted)) errors.push(`package.json: files must include "${wanted}"`)
     }
+    if (pkg.files.some((f: unknown) => typeof f === 'string' && f.replace(/^\.?\//, '').split('/')[0] === EVALS_DIR)) {
+      errors.push(`package.json: files must not include "${EVALS_DIR}" (evaluation material is never packed)`)
+    }
   }
 }
 
+/** every relative link resolves from the skill root, as the agents' read_skill does */
 const checkLinks = (path: string, text: string, served: Set<string>, errors: string[]) => {
   for (const match of text.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
     const target = match[1]
     if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#') || target.startsWith('/')) continue
     const clean = target.replace(/[#?].*$/, '')
     if (!clean) continue
-    const resolved = posix.normalize(posix.join(posix.dirname(path), clean))
+    const resolved = posix.normalize(clean)
     if (resolved === '..' || resolved.startsWith('../')) errors.push(`${path}: link ${target} points outside the skill`)
     else if (!served.has(resolved.replace(/\/$/, ''))) errors.push(`${path}: link ${target} points to a missing file (${resolved})`)
   }
@@ -114,7 +127,7 @@ const checkSkill = async (root: string, dirName: string): Promise<SkillResult> =
   const topDirs = new Set<string>()
   for (const entry of entries) {
     const { path } = entry
-    if (path === 'package.json') continue
+    if (path === 'package.json' || path.startsWith(`${EVALS_DIR}/`)) continue
     if (!path.includes('/')) {
       if (path !== 'SKILL.md') errors.push(`${path}: only SKILL.md and package.json are allowed at the skill root`)
       else served.push(entry)
@@ -158,7 +171,9 @@ const checkSkill = async (root: string, dirName: string): Promise<SkillResult> =
     }
   }
   for (const reserved of new Set([dirName, result.name])) {
-    if (RESERVED_NAMES.includes(reserved)) errors.push(`SKILL.md: name "${reserved}" is reserved`)
+    const prefix = RESERVED_PREFIXES.find(p => reserved.startsWith(p))
+    if (RESERVED_NAMES.includes(reserved)) errors.push(`SKILL.md: name "${reserved}" is reserved (an API-doc skill served by the MCP server)`)
+    else if (prefix) errors.push(`SKILL.md: name "${reserved}" starts with "${prefix}", a platform namespace reserved for API-doc and editor skills`)
   }
 
   const servedPaths = new Set(served.map(e => e.path))
@@ -171,7 +186,10 @@ const checkSkill = async (root: string, dirName: string): Promise<SkillResult> =
   try {
     const packed = new Set(await packedFiles(root, dirName))
     const expected = new Set(['package.json', ...servedPaths])
-    for (const path of [...packed].sort()) if (!expected.has(path)) errors.push(`${path}: packed by npm but not a served file`)
+    for (const path of [...packed].sort()) {
+      if (path.startsWith(`${EVALS_DIR}/`)) errors.push(`${path}: ${EVALS_DIR}/ must never be packed (remove it from "files")`)
+      else if (!expected.has(path)) errors.push(`${path}: packed by npm but not a served file`)
+    }
     for (const path of [...expected].sort()) if (!packed.has(path)) errors.push(`${path}: served file missing from the npm package (check "files" in package.json)`)
   } catch (err) {
     errors.push(`package.json: npm pack failed (${(err as Error).message.split('\n')[0]})`)
