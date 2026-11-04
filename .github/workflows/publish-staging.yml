@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - name: Publish the changed skills
         run: |
-          for name in $(scripts/changed-skills.sh "${{ github.event.before }}" "${{ github.sha }}"); do
+          names=$(scripts/changed-skills.sh "${{ github.event.before }}" "${{ github.sha }}")
+          for name in $names; do
             scripts/publish-skill.sh "$name" main
           done
