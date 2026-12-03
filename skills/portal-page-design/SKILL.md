@@ -4,23 +4,21 @@ description: >-
   Use when composing or reviewing a content page on a Data Fair portal (portals v2): deciding what
   the page is for, choosing a layout (hero, contrasted sections, card grids, two columns, FAQ, call
   to action, diagram or embedded application), rhythm, widths, title hierarchy, theme-safe colors,
-  and the visual review after publishing. Triggers: home page, landing page, beautiful page, page
+  and the visual review of the saved page. Triggers: home page, landing page, beautiful page, page
   layout, hero, card grid, FAQ page, "belle page", "mise en page", "page d'accueil", "page
   harmonieuse", "rendu visuel".
 metadata:
   activation: always
   tools: >-
-    portals_create_page portals_create_page_on_portals portals_update_page
-    portals_page_config_setData portals_page_config_setFieldValue portals_page_config_editArray
-    portals_page_config_saveForm portals_upload_image
+    portals_create_page portals_update_page_settings form_setData form_setFieldValue
+    form_editArray form_saveForm
 ---
 
 # Portal page design
 
 How to compose a content page that looks finished on a Data Fair portal (portals v2), often for a
-user who is not a designer and will judge the result on screen. You can't see the page while you
-compose it, so this skill gives you the decisions and the real values; check the result after
-publishing.
+user who is not a designer and will judge the result on screen. This skill gives you the decisions
+and the real values; once the draft is saved, look at it with `portals_preview_portal_page`.
 
 ## Scope
 
@@ -66,8 +64,9 @@ Fetch the portal's published configuration (see `portals-config`) and note:
 | breadcrumbs position | whether the portal draws breadcrumbs, and where |
 | allowed frame sources | which external domains an `iframe` block may show |
 
-Two lookups the editor tools can't do for you today: they offer no suggestions for a page's group
-or for the portal's topics, and a link picker suggests no page. Take groups from
+The `form_*` editor tools may not suggest everything (`form_describeState` marks the fields that
+have suggestions, and `form_getFieldSuggestions` lists them; this was not checked for a page's
+group, the portal's topics or a link to another page). When a field has none, take groups from
 `portals_list_groups`, topics from the portal configuration, and the URL or id of a page to link
 from `portals_list_pages`.
 
@@ -96,10 +95,10 @@ rest quiet. Then build the blocks with `portals-pages`, save the draft, and revi
 
 ## Who publishes
 
-Making a page live is a separate permission from preparing it. Without the publication tools
-(`portals_publish_page`, `portals_attach_page_to_portals`, `portals_request_page_publication`),
-prepare the page as a saved draft, tell the user it is ready, and hand publication to a person who
-can publish. With them, publish only when the user asked for it.
+Making a page live is a separate permission from preparing it. Without `portals_publish_page`
+(and `portals_update_page_settings` to attach the page to portals), prepare the page as a saved
+draft with `form_saveForm`, tell the user it is ready, and hand publication to a person who can
+publish. With them, publish only when the user asked for it.
 
 ## Choose the layouts
 
@@ -134,14 +133,13 @@ accent, used sparingly. Prefer semantic alert types to free colors. The rules, t
 and the minimal theme check are in
 [references/themes-and-contrast.md](references/themes-and-contrast.md).
 
-## Review after publishing
+## Visual review
 
-A page is not done when it validates; it is done when it looks right. Once it is published, capture
-it on desktop
-(1440 px) and on mobile, check hierarchy, rhythm, overflow and contrast in at least `default` and
-`dark`, then read it as a hurried visitor. The checklist is
-[references/review.md](references/review.md). If you can't capture the page yourself, or a person
-publishes it, give the user that checklist and ask what they see.
+A page is not done when it validates; it is done when it looks right. After saving the draft, call
+`portals_preview_portal_page` and look at the screenshot and the accessibility snapshot, check
+hierarchy, rhythm, overflow and contrast, then read the page as a hurried visitor. The checklist is
+[references/review.md](references/review.md). Fix, save and preview again; tell the user what you
+checked and what the preview could not show.
 
 ## Examples
 

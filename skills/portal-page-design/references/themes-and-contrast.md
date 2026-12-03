@@ -43,7 +43,7 @@ something (`error` is not a red decoration).
 
 ## The minimal check
 
-After publishing, open the page in `default` and in `dark` (the portal's theme switch, or the
+The preview shows a single theme. Once the page is live, open it in `default` and in `dark` (the portal's theme switch, or the
 browser's dark preference); if the portal offers it, also in high contrast, the most demanding for
 colored titles and background images. Look at:
 

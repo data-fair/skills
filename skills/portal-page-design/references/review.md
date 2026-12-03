@@ -1,14 +1,21 @@
-# Visual review after publishing
+# Visual review of the saved page
 
-A page that validates can still look broken. Review it as published, on screenshots, before telling
-the user it is done. If you can't take screenshots, hand this checklist to the user and ask what
-they see; don't claim the page looks right.
+A page that validates can still look broken. Review it on its preview before telling the user it is
+done: after `form_saveForm`, call `portals_preview_portal_page`, which renders the draft and returns
+a screenshot, the page's accessibility snapshot and any console or API error. If the preview fails
+or a point can't be judged from it, say so and give the user this checklist; don't claim the page
+looks right.
 
 ## Capture
 
-- Desktop at 1440 px wide **and** mobile (about 390 px), the whole page.
-- Judge sizes, grids and stacking on the captures, not by reasoning from the configuration.
-- Embedded maps and charts may render blank in a full-page capture: check them in the live page.
+- Preview the draft at `viewport: desktop` **and** `viewport: mobile`, with `fullPage: true` to see
+  the whole page (a tall capture is shrunk, so also read the accessibility snapshot, which covers the
+  whole page).
+- Judge sizes, grids and stacking on the screenshot, not by reasoning from the configuration. The
+  accessibility snapshot shows the heading outline and the links. The preview shows one theme: the
+  other themes can only be checked on the live page (see `references/themes-and-contrast.md`).
+- The draft preview has no portal header or footer, and catalogs show placeholder items. Embedded
+  maps and charts may render blank: check them in the live page once published.
 
 ## Check
 
@@ -30,5 +37,5 @@ they see; don't claim the page looks right.
 
 ## Fix, then review again
 
-Fix the first problem that hurts the hurried visitor, republish, capture again. Report to the user
+Fix the first problem that hurts the hurried visitor, save, preview again. Report to the user
 what you checked and what you could not check.
