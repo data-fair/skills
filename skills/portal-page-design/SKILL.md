@@ -10,8 +10,8 @@ description: >-
 metadata:
   activation: always
   tools: >-
-    portals_create_page portals_update_page_settings form_setData form_setFieldValue
-    form_editArray form_saveForm
+    portals_create_page portals_update_page_settings portals_publish_page
+    portals_preview_portal_page
 ---
 
 # Portal page design
