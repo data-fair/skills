@@ -25,7 +25,7 @@
           "type": "text",
           "uuid": "hero0003",
           "content": "Find, explore and download the public data of the territory, ready to reuse.",
-          "centered": true,
+          "textAlign": "center",
           "mb": 0
         }
       ]
@@ -176,7 +176,7 @@
       "type": "text",
       "uuid": "cta00002",
       "content": "Tell us what you need: requests guide what we publish next.",
-      "centered": true
+      "textAlign": "center"
     },
     {
       "type": "responsive-grid",

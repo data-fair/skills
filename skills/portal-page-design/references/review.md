@@ -14,8 +14,11 @@ looks right.
 - Judge sizes, grids and stacking on the screenshot, not by reasoning from the configuration. The
   accessibility snapshot shows the heading outline and the links. The preview shows one theme: the
   other themes can only be checked on the live page (see `references/themes-and-contrast.md`).
-- The draft preview has no portal header or footer, and catalogs show placeholder items. Embedded
-  maps and charts may render blank: check them in the live page once published.
+- The draft preview has no portal header or footer, and catalogs and dataset lists show
+  placeholder items, whatever the real datasets and their visibility are. A `responsive-grid`
+  shows its items stacked one per row in the draft preview: that is the preview, not the page;
+  don't change the columns because of it. Embedded maps and charts may render blank. Check these
+  on the live page once published, or tell the user they could not be checked.
 
 ## Check
 
@@ -30,8 +33,14 @@ looks right.
 4. **Contrast.** In `default` and `dark` at least, all four themes if you can: colored titles on
    colored backgrounds, text over images, alerts, logos and diagrams with their own background (see
    `references/themes-and-contrast.md`).
-5. **Content.** Links work and say where they go; embedded applications show for an anonymous
-   visitor; images have an alternative text or are marked decorative; placeholder text is gone.
+5. **Content.** Links work and say where they go; images have an alternative text or are marked
+   decorative; no placeholder text remains. **What a visitor can see**: every dataset a block shows
+   (a table, a card, a list of the latest datasets) and every embedded application must be public,
+   or anonymous visitors get an empty section or an error while you and the user see it filled.
+   Check each one's visibility (`datafair_describe_dataset` with `response_format: detailed`
+   gives `public` and `visibility`), and the text must not promise more (« ouvertes à tous ») than
+   the visitor will get. If one is private, say so in your report: making it public is the user's
+   decision, not the page's.
 6. **The hurried visitor.** Read the first screen only, as someone who will leave in ten seconds:
    is the page's promise visible without scrolling, and is the final action obvious?
 

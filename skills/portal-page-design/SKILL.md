@@ -90,6 +90,11 @@ Avoid unless the content demands it:
 - a grid of three identical cards because three looks nice;
 - 01/02/03 numbers on content that is not a sequence: a structural marker must encode a real fact.
 
+Content the user did not give and the data does not hold (opening hours, prices, a contact):
+write short, true, general sentences that point to where the answer will be, never invented facts
+and never bracketed placeholders a visitor would see, and list what to complete in your report.
+The final action of pass 1 is a block on the page (a `button` or a linked `card`), not a sentence.
+
 Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
 rest quiet. Then build the blocks with `portals-pages`, save the draft, and review.
 
@@ -98,7 +103,9 @@ rest quiet. Then build the blocks with `portals-pages`, save the draft, and revi
 Making a page live is a separate permission from preparing it. Without `portals_publish_page`
 (and `portals_update_page_settings` to attach the page to portals), prepare the page as a saved
 draft with `form_saveForm`, tell the user it is ready, and hand publication to a person who can
-publish. With them, publish only when the user asked for it.
+publish. With them, publish only when the user asked for it. Either way, before asking a person to
+publish or to validate, describe the page (its sections, in a few lines) and what your review saw
+and could not see: they decide on that description, not on your word that it is ready.
 
 ## Choose the layouts
 
@@ -121,8 +128,9 @@ The recipes, what to avoid in each, and the rhythm and width values are in
 ## Hierarchy in one paragraph
 
 One `<h1>` per page. The title's visual size and its HTML tag are set separately: pick the size for
-the look and the tag for the outline. Sections are H2, subsections and card titles H3, never a jump
-from H2 to H4. Anchor every H2 and H3 so the table of contents builds itself. Use `title` blocks,
+the look and the tag for the outline. Sections are tagged one level below the page title, their
+subsections and card titles one level below them, never a jump of two levels: when the portal
+header shows the portal title, the page title is H2, its sections H3 and their cards H4. Anchor every H2 and H3 so the table of contents builds itself. Use `title` blocks,
 never markdown `#` headings inside a `text`. The size scale is in `references/layouts.md`.
 
 ## Themes and contrast
@@ -146,7 +154,7 @@ checked and what the preview could not show.
 Page configurations that validate as they are. Before writing one, give every block a fresh
 `uuid`, replace the placeholder text and links, and check the fields with `portals-pages`. Each
 carries the page's `<h1>` in its first title: if the portal header shows the portal title, switch
-that title's tag to `h2`.
+that title's tag to `h2` and every other title's tag one level down.
 
 - [examples/home-with-hero.json](examples/home-with-hero.json): a home page. A full-width hero on
   `primary` with the page title, a full-width `surface` section opened by a lined section title

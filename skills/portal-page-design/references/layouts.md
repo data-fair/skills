@@ -50,6 +50,11 @@ that narrows the content, on mobile (and on full-width pages) a floating button.
 | `h5` | 24 px | a regular section title |
 | `h6` | 20 px | a card title, a subsection |
 
+A size applies to every screen: there is no smaller size on a phone. At 390 px an `h3` holds about
+12 characters per line and an `h2` about 9, and a word longer than the line runs off the screen
+(« l'agglomération » at `h2`). For a title of more than three or four words, or with a long word,
+take `h4` for the page title or the hero, and check it on the mobile preview.
+
 Size and tag are separate: a hero can look `h2` and be tagged `h1`; a section can look `h5` and be
 tagged `h2`. One `<h1>` per page, and none if the portal header already shows the portal title.
 Anchor H2 and H3 titles so they enter the table of contents; never anchor the page `<h1>`. A short
