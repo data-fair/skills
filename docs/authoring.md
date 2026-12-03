@@ -22,6 +22,10 @@ served by the data-fair MCP server. An agent reads `SKILL.md` first, then the fi
       from a caller who can use none of them. Leave it out until the tool names are final. List the
       tools that do the skill's job (the write tools of a design skill), not the read tools, so a
       read-only caller isn't offered a skill it can't apply.
+- [ ] `metadata.activation` (optional): `always` or `opt-in`, nothing else. Absent means `opt-in`:
+      an agent's settings must activate the skill. Choose `always` only for a generic skill whose
+      rules are right for any agent doing that task: not profiled, with no house style, role
+      procedure or mission-specific rules.
 - [ ] `package.json`: name `@data-fair/skill-<name>`, a semver `version`, not private, no
       `dependencies`, `files` listing `SKILL.md` and every top directory of the skill.
 - [ ] Nothing else in the skill directory besides `package.json`: no README, no dotfile, no

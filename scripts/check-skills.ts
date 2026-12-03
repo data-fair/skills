@@ -169,6 +169,8 @@ const checkSkill = async (root: string, dirName: string): Promise<SkillResult> =
       if (typeof description !== 'string' || !description.trim() || description.length > MAX_DESCRIPTION) errors.push(`SKILL.md: invalid description (non-empty string, at most ${MAX_DESCRIPTION} characters)`)
       const tools = metadata?.tools
       if (tools !== undefined && (typeof tools !== 'string' || !tools.trim())) errors.push('SKILL.md: metadata.tools must be a non-empty string of space-separated tool names')
+      const activation = metadata?.activation
+      if (activation !== undefined && activation !== 'always' && activation !== 'opt-in') errors.push('SKILL.md: metadata.activation must be always or opt-in')
     }
   }
   for (const reserved of new Set([dirName, result.name])) {

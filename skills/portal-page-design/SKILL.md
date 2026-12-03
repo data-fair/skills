@@ -8,6 +8,7 @@ description: >-
   layout, hero, card grid, FAQ page, "belle page", "mise en page", "page d'accueil", "page
   harmonieuse", "rendu visuel".
 metadata:
+  activation: always
   tools: >-
     portals_create_page portals_create_page_on_portals portals_update_page
     portals_page_config_setData portals_page_config_setFieldValue portals_page_config_editArray
