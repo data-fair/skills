@@ -36,6 +36,8 @@ that narrows the content, on mobile (and on full-width pages) a floating button.
 - A divider always takes 16 px above and below.
 - The first and last root band or image of a page are pulled flush to the page edges
   automatically: don't add margins to "stick" a hero to the top.
+- The last text before a grid, a card or a button keeps its bottom margin: `mb: 0` there glues
+  them.
 - Blocks glued together read as an unfinished page; 64 px gaps everywhere read as a template. Vary
   the rhythm to show the structure: tight inside a section, wide between sections.
 
@@ -52,7 +54,9 @@ that narrows the content, on mobile (and on full-width pages) a floating button.
 
 Size and tag are separate: a hero can look `h2` and be tagged `h1`; a section can look `h5` and be
 tagged `h2`. One `<h1>` per page, and none if the portal header already shows the portal title.
-Anchor H2 and H3 titles so they enter the table of contents; never anchor the page `<h1>`. A short
+A section title stays larger than the card titles inside its section (a `h5` section over `h6`
+cards, never the reverse). Anchor H2 and H3 titles so they enter the table of contents on a long
+page; never anchor the page `<h1>`. A short
 line under a section title (in a theme color) structures better than bold markdown.
 
 ### Grid columns
@@ -126,6 +130,12 @@ When: a text that needs a companion (key facts, a contact, a figure, a short sum
 `two-columns` with the wide column for the text (8/4) and an inset `card` in the narrow one,
 stretched to the column's height. Equal columns (6/6) suit two comparable items. Everything stacks
 on mobile: the narrow column comes second, so don't put the essential there.
+
+**Key figures** (the narrow column of a page about data): compute three or four figures from the
+data with the aggregate or metric tools, never from the dataset count alone. Each is a large
+number (a `title` tagged `div`, size `h4`, color `primary`) over its label in a `text`; date
+them in a last line (« au 3 décembre 2026 »). Title the box with a `title` block, not the card's
+`title` (not a heading), and set `keepTextSize` so its text is not smaller than the page's.
 
 ### FAQ and details
 

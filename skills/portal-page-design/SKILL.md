@@ -91,17 +91,34 @@ Avoid unless the content demands it:
 - 01/02/03 numbers on content that is not a sequence: a structural marker must encode a real fact.
 
 The final action of pass 1 is a block on the page (a `button` or a linked `card`), not a sentence.
+On a home or landing page it is also on the first screen (in the hero or right under it), not
+only at the bottom. Keep one even when the data is not public yet: link it and say so (below).
+
+A page with several subjects (a thematic page) gives each subject the same strong shape: its
+explanation beside its key facts (two columns), then what the person asked for (its chart, its
+datasets). Jump links to the subjects go under the page title, and the closing call goes to the
+catalog filtered on the theme.
 
 **Only what a visitor can see.** Before the outline features a dataset (a table, a card, a list
 of the latest datasets) or an application, check that it is public: `datafair_describe_dataset`
 with `response_format: detailed` gives `public` and `visibility`. A private one shows to you
 and to the user, and shows nothing or an error to the portal's visitors; the previews render with
-your rights, so they won't reveal it. A private dataset never goes in a data block (table, card,
-list): a visitor gets an empty block or an error. Leave it out, or present it as a static summary
-written from its lines (counts, places, dates) with a link to its page, and tell the user, as the
-first thing left to do, that it must be made public. Never promise more than a visitor will get
-(« données ouvertes à tous », « téléchargez la liste »): not in the page, not in its description,
-not in your replies to the user.
+your rights, so they won't reveal it. Then:
+
+- what the person **asked for** by name (their chart, their datasets) goes on the page even when
+  it is private, and making it public is the first thing you tell them is left to do;
+- what **you** choose to show goes in a data block (table, card, list) only when it is public;
+  otherwise present it as a static summary written from its lines (counts, places, dates);
+- links to a private dataset's page or to the catalog stay: they work once the data is public.
+  Tell the user they show an access refusal until then. If the user decides the data stays
+  private, drop the section about it rather than leave an empty one.
+
+**Only what is true.** Every claim about what the portal holds (its themes, its number of
+datasets, maps and charts, « et bien d'autres ») comes from the datasets and applications you
+listed, never from the organization's services or a generic open data pitch. A figure computed
+from their lines (an aggregate, a metric) makes a point concrete; date it. Never promise more
+than a visitor will get (« données ouvertes à tous », « téléchargez la liste »): not in the page,
+not in its description, not in your replies to the user.
 
 Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
 rest quiet. Then build the blocks with `portals-pages`, save the draft, and review.
@@ -131,7 +148,7 @@ The recipes, what to avoid in each, and the rhythm and width values are in
 One `<h1>` per page. The title's visual size and its HTML tag are set separately: pick the size for
 the look and the tag for the outline. Sections are tagged one level below the page title, their
 subsections and card titles one level below them, never a jump of two levels: when the portal
-header shows the portal title, the page title is H2, its sections H3 and their cards H4. Anchor every H2 and H3 so the table of contents builds itself. Use `title` blocks,
+header shows the portal title, the page title is H2, its sections H3 and their cards H4. On a long page with several sections, anchor the H2 and H3 titles so the table of contents builds itself; on a short page, a two-column page or under a full-width hero, keep them out of it (`portals-pages`). Use `title` blocks,
 never markdown `#` headings inside a `text`. The size scale is in `references/layouts.md`.
 
 ## Themes and contrast
