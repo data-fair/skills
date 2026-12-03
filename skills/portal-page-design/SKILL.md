@@ -90,9 +90,6 @@ Avoid unless the content demands it:
 - a grid of three identical cards because three looks nice;
 - 01/02/03 numbers on content that is not a sequence: a structural marker must encode a real fact.
 
-Content the user did not give and the data does not hold (opening hours, prices, a contact):
-write short, true, general sentences that point to where the answer will be, never invented facts
-and never bracketed placeholders a visitor would see, and list what to complete in your report.
 The final action of pass 1 is a block on the page (a `button` or a linked `card`), not a sentence.
 
 **Only what a visitor can see.** Before the outline features a dataset (a table, a card, a list
@@ -111,9 +108,7 @@ rest quiet. Then build the blocks with `portals-pages`, save the draft, and revi
 Making a page live is a separate permission from preparing it. Without `portals_publish_page`
 (and `portals_update_page_settings` to attach the page to portals), prepare the page as a saved
 draft with `form_saveForm`, tell the user it is ready, and hand publication to a person who can
-publish. With them, publish only when the user asked for it. Either way, before asking a person to
-publish or to validate, describe the page (its sections, in a few lines) and what your review saw
-and could not see: they decide on that description, not on your word that it is ready.
+publish. With them, publish only when the user asked for it.
 
 ## Choose the layouts
 

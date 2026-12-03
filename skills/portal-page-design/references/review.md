@@ -11,15 +11,13 @@ looks right.
 - Preview the draft at `viewport: desktop` **and** `viewport: mobile`, with `fullPage: true` to see
   the whole page (a tall capture is shrunk, so also read the accessibility snapshot, which covers the
   whole page).
-- Judge sizes, grids and stacking on the screenshot, not by reasoning from the configuration. The
+- Judge sizes and stacking on the screenshot, not by reasoning from the configuration. The
   accessibility snapshot shows the heading outline and the links. The preview shows one theme: the
   other themes can only be checked on the live page (see `references/themes-and-contrast.md`).
-- The draft preview has no portal header or footer. Catalogs and lists of the latest datasets
-  show placeholder items; a dataset table or card shows the real data with your rights. Neither
-  tells what a visitor sees: a private dataset is filled for you and empty for them. A `responsive-grid`
-  shows its items stacked one per row in the draft preview: that is the preview, not the page;
-  don't change the columns because of it. Embedded maps and charts may render blank. Check these
-  on the live page once published, or tell the user they could not be checked.
+- The preview's description says what a draft render leaves out (header, footer, grid columns,
+  placeholder items). What it shows of datasets never tells what a visitor sees. Embedded maps and
+  charts may render blank: check them on the live page once published, or tell the user they
+  could not be checked.
 
 ## Check
 
