@@ -95,6 +95,14 @@ write short, true, general sentences that point to where the answer will be, nev
 and never bracketed placeholders a visitor would see, and list what to complete in your report.
 The final action of pass 1 is a block on the page (a `button` or a linked `card`), not a sentence.
 
+**Only what a visitor can see.** Before the outline features a dataset (a table, a card, a list
+of the latest datasets) or an application, check that it is public: `datafair_describe_dataset`
+with `response_format: detailed` gives `public` and `visibility`. A private one shows to you
+and to the user, and shows nothing or an error to the portal's visitors; the previews render with
+your rights, so they won't reveal it. Leave it out or keep it and tell the user, as the first
+thing left to do, that it must be made public; never write a text that promises more (« données
+ouvertes à tous ») than a visitor will get.
+
 Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
 rest quiet. Then build the blocks with `portals-pages`, save the draft, and review.
 
@@ -111,7 +119,7 @@ and could not see: they decide on that description, not on your word that it is 
 
 | The content is… | Use | Blocks |
 | --- | --- | --- |
-| the portal's promise, on the home page | hero | full-width `banner` on a color, or an `image` block in banner mode |
+| the portal's promise, on the home page | hero | full-width `banner` on a color, or an `image` block in banner mode; on a data portal's home, a `search` block in it leads straight to the data |
 | a page title with context | header band with breadcrumbs | `banner` + `breadcrumbs` + `title` + `text` |
 | a change of topic in a long page | contrasted section | full-width `banner` on `surface`, opened by a lined title |
 | 2 to 6 parallel entry points or pillars | card grid | `responsive-grid` of `card` |
