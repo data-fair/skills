@@ -96,28 +96,26 @@ The final action of pass 1 is a block on the page (a `button` or a linked `card`
 of the latest datasets) or an application, check that it is public: `datafair_describe_dataset`
 with `response_format: detailed` gives `public` and `visibility`. A private one shows to you
 and to the user, and shows nothing or an error to the portal's visitors; the previews render with
-your rights, so they won't reveal it. Leave it out or keep it and tell the user, as the first
-thing left to do, that it must be made public; never write a text that promises more (« données
-ouvertes à tous ») than a visitor will get.
+your rights, so they won't reveal it. A private dataset never goes in a data block (table, card,
+list): a visitor gets an empty block or an error. Leave it out, or present it as a static summary
+written from its lines (counts, places, dates) with a link to its page, and tell the user, as the
+first thing left to do, that it must be made public. Never promise more than a visitor will get
+(« données ouvertes à tous », « téléchargez la liste »): not in the page, not in its description,
+not in your replies to the user.
 
 Spend the visual emphasis in **one** place (hero, diagram, embed, highlighted card) and keep the
 rest quiet. Then build the blocks with `portals-pages`, save the draft, and review.
 
-## Who publishes
-
-Making a page live is a separate permission from preparing it. Without `portals_publish_page`
-(and `portals_update_page_settings` to attach the page to portals), prepare the page as a saved
-draft with `form_saveForm`, tell the user it is ready, and hand publication to a person who can
-publish. With them, publish only when the user asked for it.
+Who publishes, and what a hand-over to that person contains, is in `portals-pages`.
 
 ## Choose the layouts
 
 | The content is… | Use | Blocks |
 | --- | --- | --- |
-| the portal's promise, on the home page | hero | full-width `banner` on a color, or an `image` block in banner mode; on a data portal's home, a `search` block in it leads straight to the data |
+| the portal's promise, on the home page | hero | full-width `banner` on a color, or an `image` block in banner mode; on a data portal's home, a `search` block in it leads straight to the data. Every section after it is its own padded full-width band |
 | a page title with context | header band with breadcrumbs | `banner` + `breadcrumbs` + `title` + `text` |
 | a change of topic in a long page | contrasted section | full-width `banner` on `surface`, opened by a lined title |
-| 2 to 6 parallel entry points or pillars | card grid | `responsive-grid` of `card` |
+| 2 to 6 parallel entry points or pillars | card grid | `responsive-grid` of `card`; one entry point alone is a button or a single card, never a one-card grid |
 | a text with key facts or a side note | two columns | `two-columns` with an inset `card` |
 | questions and answers, optional details | FAQ | `expansion-panels`, closed |
 | a dated or ordered list of items | editorial listing | `text` lines + `divider`, or a list block |
@@ -147,10 +145,12 @@ and the minimal theme check are in
 ## Visual review
 
 A page is not done when it validates; it is done when it looks right. After saving the draft, call
-`portals_preview_portal_page` and look at the screenshot and the accessibility snapshot, check
-hierarchy, rhythm, overflow and contrast, then read the page as a hurried visitor. The checklist is
-[references/review.md](references/review.md). Fix, save and preview again; tell the user what you
-checked and what the preview could not show.
+`portals_preview_portal_page` twice, on desktop and on mobile, each on the full page (a capture of
+the top alone misses most of it), and look at the screenshots and the accessibility snapshot: check
+hierarchy, rhythm, overflow and contrast, then read the page as a hurried visitor. Do it before
+your first report, and read the checklist [references/review.md](references/review.md) first. Fix,
+save and preview again; tell the user what you checked and what the preview could not show (the
+`dark` and high-contrast themes among them).
 
 ## Examples
 

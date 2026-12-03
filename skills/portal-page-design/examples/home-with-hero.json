@@ -15,8 +15,8 @@
         {
           "type": "title",
           "uuid": "hero0002",
-          "content": "Open data for the territory",
-          "titleSize": "h2",
+          "content": "The data of the territory",
+          "titleSize": "h3",
           "titleTag": "h1",
           "centered": true,
           "bold": true
@@ -24,7 +24,7 @@
         {
           "type": "text",
           "uuid": "hero0003",
-          "content": "Find, explore and download the public data of the territory, ready to reuse.",
+          "content": "Find and explore the data the territory publishes.",
           "textAlign": "center",
           "mb": 0
         }
