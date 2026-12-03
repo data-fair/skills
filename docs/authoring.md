@@ -21,7 +21,10 @@ served by the data-fair MCP server. An agent reads `SKILL.md` first, then the fi
 - [ ] `metadata.tools` (optional): space-separated platform tool names; the server hides the skill
       from a caller who can use none of them. Leave it out until the tool names are final. List the
       tools that do the skill's job (the write tools of a design skill), not the read tools, so a
-      read-only caller isn't offered a skill it can't apply.
+      read-only caller isn't offered a skill it can't apply. One exception: a skill that also covers
+      reviewing may list its review tool (as `portal-page-design` lists
+      `portals_preview_portal_page`), knowing that any caller holding only that tool is then
+      offered the skill.
 - [ ] `metadata.activation` (optional): `always` or `opt-in`, nothing else. Absent means `opt-in`:
       an agent's settings must activate the skill. Choose `always` only for a generic skill whose
       rules are right for any agent doing that task: not profiled, with no house style, role
