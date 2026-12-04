@@ -1,0 +1,217 @@
+{
+  "title": "Home",
+  "elements": [
+    {
+      "type": "banner",
+      "uuid": "hero0001",
+      "fullWidth": true,
+      "mb": 0,
+      "pt": 10,
+      "pb": 10,
+      "background": {
+        "color": "primary"
+      },
+      "children": [
+        {
+          "type": "title",
+          "uuid": "hero0002",
+          "content": "The data of the territory",
+          "titleSize": "h3",
+          "titleTag": "h1",
+          "centered": true,
+          "bold": true
+        },
+        {
+          "type": "text",
+          "uuid": "hero0003",
+          "content": "Find and explore the data the territory publishes.",
+          "textAlign": "center",
+          "mb": 0
+        }
+      ]
+    },
+    {
+      "type": "banner",
+      "uuid": "sect0001",
+      "fullWidth": true,
+      "mb": 8,
+      "pt": 10,
+      "pb": 10,
+      "background": {
+        "color": "surface"
+      },
+      "children": [
+        {
+          "type": "title",
+          "uuid": "sect0002",
+          "content": "Where to start",
+          "titleSize": "h4",
+          "titleTag": "h2",
+          "centered": true,
+          "line": {
+            "position": "bottom-small",
+            "color": "primary"
+          }
+        },
+        {
+          "type": "responsive-grid",
+          "uuid": "grid0001",
+          "columns": 3,
+          "gutter": "default",
+          "align": "stretch",
+          "mb": 0,
+          "children": [
+            {
+              "type": "card",
+              "uuid": "card0001",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": {
+                "type": "standard",
+                "subtype": "datasets"
+              },
+              "hover": {
+                "effects": [
+                  "border",
+                  "titleUnderlineAnimated"
+                ],
+                "color": "primary"
+              },
+              "children": [
+                {
+                  "type": "title",
+                  "uuid": "card0002",
+                  "content": "Browse the datasets",
+                  "titleSize": "h6",
+                  "titleTag": "h3"
+                },
+                {
+                  "type": "text",
+                  "uuid": "card0003",
+                  "content": "Search the catalog by topic, keyword or producer, and download in open formats.",
+                  "mb": 0
+                }
+              ],
+              "actions": []
+            },
+            {
+              "type": "card",
+              "uuid": "card0004",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": {
+                "type": "standard",
+                "subtype": "applications"
+              },
+              "hover": {
+                "effects": [
+                  "border",
+                  "titleUnderlineAnimated"
+                ],
+                "color": "primary"
+              },
+              "children": [
+                {
+                  "type": "title",
+                  "uuid": "card0005",
+                  "content": "See the visualizations",
+                  "titleSize": "h6",
+                  "titleTag": "h3"
+                },
+                {
+                  "type": "text",
+                  "uuid": "card0006",
+                  "content": "Maps and charts built on the data, to understand it without a spreadsheet.",
+                  "mb": 0
+                }
+              ],
+              "actions": []
+            },
+            {
+              "type": "card",
+              "uuid": "card0007",
+              "contentAlign": "start",
+              "mb": 0,
+              "link": {
+                "type": "standard",
+                "subtype": "news-catalog"
+              },
+              "hover": {
+                "effects": [
+                  "border",
+                  "titleUnderlineAnimated"
+                ],
+                "color": "primary"
+              },
+              "children": [
+                {
+                  "type": "title",
+                  "uuid": "card0008",
+                  "content": "Follow the news",
+                  "titleSize": "h6",
+                  "titleTag": "h3"
+                },
+                {
+                  "type": "text",
+                  "uuid": "card0009",
+                  "content": "New datasets, updates and events around the portal.",
+                  "mb": 0
+                }
+              ],
+              "actions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "uuid": "cta00001",
+      "content": "A dataset is missing?",
+      "titleSize": "h5",
+      "titleTag": "h2",
+      "centered": true
+    },
+    {
+      "type": "text",
+      "uuid": "cta00002",
+      "content": "Tell us what you need: requests guide what we publish next.",
+      "textAlign": "center"
+    },
+    {
+      "type": "responsive-grid",
+      "uuid": "cta00003",
+      "columns": 2,
+      "gutter": "default",
+      "centered": true,
+      "mb": 0,
+      "children": [
+        {
+          "type": "card",
+          "uuid": "cta00004",
+          "contentAlign": "center",
+          "mb": 0,
+          "link": {
+            "type": "standard",
+            "subtype": "contact"
+          },
+          "background": {
+            "color": "primary"
+          },
+          "children": [
+            {
+              "type": "title",
+              "uuid": "cta00005",
+              "content": "Suggest a dataset",
+              "titleSize": "h6",
+              "titleTag": "h3",
+              "centered": true,
+              "bold": true
+            }
+          ],
+          "actions": []
+        }
+      ]
+    }
+  ]
+}

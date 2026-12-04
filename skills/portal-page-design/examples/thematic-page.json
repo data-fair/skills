@@ -1,0 +1,166 @@
+{
+  "title": "Air quality",
+  "showBreadcrumbs": false,
+  "elements": [
+    {
+      "type": "banner",
+      "uuid": "head0001",
+      "fullWidth": true,
+      "mb": 8,
+      "pt": 6,
+      "pb": 8,
+      "background": {
+        "color": "surface"
+      },
+      "children": [
+        {
+          "type": "breadcrumbs",
+          "uuid": "head0002",
+          "mb": 4
+        },
+        {
+          "type": "title",
+          "uuid": "head0003",
+          "content": "Air quality",
+          "titleSize": "h3",
+          "titleTag": "h1",
+          "bold": true,
+          "line": {
+            "position": "bottom-small",
+            "color": "secondary"
+          }
+        },
+        {
+          "type": "text",
+          "uuid": "head0004",
+          "content": "What is measured, where, and how to read the figures published on this portal.",
+          "mb": 0
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "uuid": "sect0001",
+      "content": "What is measured",
+      "titleSize": "h5",
+      "titleTag": "h2",
+      "line": {
+        "position": "bottom-small",
+        "color": "primary"
+      },
+      "anchor": {
+        "enabled": true,
+        "inToc": true
+      }
+    },
+    {
+      "type": "two-columns",
+      "uuid": "cols0001",
+      "disposition": "left",
+      "gutter": "default",
+      "align": {
+        "right": "stretch"
+      },
+      "mb": 8,
+      "children": [
+        {
+          "type": "text",
+          "uuid": "cols0002",
+          "content": "Monitoring stations measure the main pollutants every hour. Each value is checked before publication, then aggregated by day and by year.\n\nThe daily index summarizes these measures on a six-level scale, from good to extremely poor.",
+          "mb": 0
+        }
+      ],
+      "children2": [
+        {
+          "type": "card",
+          "uuid": "cols0003",
+          "title": "Key facts",
+          "contentAlign": "start",
+          "mb": 0,
+          "children": [
+            {
+              "type": "text",
+              "uuid": "cols0004",
+              "content": "- 12 monitoring stations\n- 5 pollutants measured\n- Hourly updates since 2015",
+              "mb": 0
+            }
+          ],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "uuid": "sect0002",
+      "content": "Explore the measures",
+      "titleSize": "h5",
+      "titleTag": "h2",
+      "line": {
+        "position": "bottom-small",
+        "color": "primary"
+      },
+      "anchor": {
+        "enabled": true,
+        "inToc": true
+      }
+    },
+    {
+      "type": "text",
+      "uuid": "sect0003",
+      "content": "Pick a station on the map to see its latest measures."
+    },
+    {
+      "type": "application",
+      "uuid": "appl0001",
+      "application": {
+        "id": "APPLICATION_ID",
+        "title": "Air quality map",
+        "slug": "APPLICATION_SLUG"
+      },
+      "displayMode": "auto-resize",
+      "syncParams": "none",
+      "actionButtons": {
+        "items": [
+          "fullscreen",
+          "datasets"
+        ]
+      },
+      "mb": 8
+    },
+    {
+      "type": "title",
+      "uuid": "sect0004",
+      "content": "Reuse the data",
+      "titleSize": "h5",
+      "titleTag": "h2",
+      "line": {
+        "position": "bottom-small",
+        "color": "primary"
+      },
+      "anchor": {
+        "enabled": true,
+        "inToc": true
+      }
+    },
+    {
+      "type": "text",
+      "uuid": "sect0005",
+      "content": "The measures are open data: download them or query them through the API from the catalog."
+    },
+    {
+      "type": "button",
+      "uuid": "sect0006",
+      "mb": 0,
+      "usePortalConfig": false,
+      "config": {
+        "color": "primary",
+        "variant": "default"
+      },
+      "link": {
+        "type": "standard",
+        "subtype": "datasets",
+        "title": "Download the data"
+      }
+    }
+  ]
+}

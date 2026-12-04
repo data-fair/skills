@@ -1,0 +1,13 @@
+{
+  "name": "@data-fair/skill-foo",
+  "version": "1.0.0",
+  "description": "fixture",
+  "files": [
+    "SKILL.md",
+    "references",
+    "examples"
+  ],
+  "dependencies": {
+    "yaml": "^2.0.0"
+  }
+}

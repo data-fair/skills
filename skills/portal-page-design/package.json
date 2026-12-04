@@ -1,0 +1,11 @@
+{
+  "name": "@data-fair/skill-portal-page-design",
+  "version": "1.0.0",
+  "description": "Agent skill: compose and review a good-looking content page on a Data Fair portal",
+  "license": "AGPL-3.0-only",
+  "files": [
+    "SKILL.md",
+    "references",
+    "examples"
+  ]
+}
