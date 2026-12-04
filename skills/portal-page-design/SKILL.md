@@ -109,14 +109,19 @@ your rights, so they won't reveal it. Then:
   it is private, and making it public is the first thing you tell them is left to do;
 - what **you** choose to show goes in a data block (table, card, list) only when it is public;
   otherwise present it as a static summary written from its lines (counts, places, dates);
-- links to a private dataset's page or to the catalog stay: they work once the data is public.
-  Tell the user they show an access refusal until then. If the user decides the data stays
-  private, drop the section about it rather than leave an empty one.
+- a home or data page always keeps a path to the data that works for any visitor: a `search`
+  block or a link to the catalog, never removed for want of public data;
+- a link to one private dataset's page answers a visitor with a refusal: only in a draft handed
+  over for validation, with « make it public » as the first step; never on a page you publish
+  now. If the user decides the data stays private, drop the section about it rather than leave an
+  empty one, and keep a final action (the catalog, a contact page).
 
 **Only what is true.** Every claim about what the portal holds (its themes, its number of
 datasets, maps and charts, « et bien d'autres ») comes from the datasets and applications you
 listed, never from the organization's services or a generic open data pitch. A figure computed
-from their lines (an aggregate, a metric) makes a point concrete; date it. Never promise more
+from their lines (an aggregate, a metric) makes a point concrete; date it. Compute figures only
+from public data, or from data the person asked to show: a page published now never shows
+figures of private datasets. Never promise more
 than a visitor will get (« données ouvertes à tous », « téléchargez la liste »): not in the page,
 not in its description, not in your replies to the user.
 
@@ -168,6 +173,12 @@ hierarchy, rhythm, overflow and contrast, then read the page as a hurried visito
 your first report, and read the checklist [references/review.md](references/review.md) first. Fix,
 save and preview again; tell the user what you checked and what the preview could not show (the
 `dark` and high-contrast themes among them).
+
+The last preview comes after the last edit: never report a page done, nor publish it, on a
+preview older than your latest change. A link or a button whose address the preview shows with
+`undefined` in it is broken: remove it. When you may publish and the person asked for the page
+online, publish once the review passes, then check the published page: don't hand each choice
+back to them.
 
 ## Examples
 
