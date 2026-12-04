@@ -27,7 +27,8 @@ looks right.
    of contents reads like the page's outline.
 2. **Rhythm.** No blocks glued together by accident; no gap of several hundred pixels; no double
    spacing where a section's padding meets a neighbour's margin; tight inside sections, wider
-   between them.
+   between them. Two columns end close together: a short text beside a tall card leaves a void
+   on desktop.
 3. **Overflow.** Long titles (a large title on mobile), wide markdown tables, screenshots, iframes
    and applications, grid cards with uneven text. Nothing scrolls sideways on mobile.
 4. **Contrast.** In `default` and `dark` at least, all four themes if you can: colored titles on
@@ -43,7 +44,8 @@ looks right.
    gives `public` and `visibility`), and the text must not promise more (« ouvertes à tous ») than
    the visitor will get. If one is private, say so in your report: making it public is the user's
    decision, not the page's. Once the page is published, render it with `draft: false` and
-   `anonymous: true` to see what a visitor gets.
+   `anonymous: true`, on desktop and on mobile, to see what a visitor gets. One link per
+   destination: the catalog is reached from one block, not two.
 6. **The hurried visitor.** Read the first screen only, as someone who will leave in ten seconds:
    is the page's promise visible without scrolling, and is the final action obvious?
 
