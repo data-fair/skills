@@ -97,5 +97,6 @@ Done once, by a repository admin, before the first publish (the registry's
 
 ## Validation
 
-To be defined, see the design's open point
-(`docs/superpowers/specs/2026-11-04-skills-monorepo-design.md`, "Open, to settle together").
+Before its first production release, and before a release that changes what it asks of agents, a
+skill is tried on realistic tasks by agents that have it and agents that don't, on the same data; it
+is released when the agents that have it do better. The maintainers run these comparisons.
