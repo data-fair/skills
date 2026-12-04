@@ -129,12 +129,15 @@ When: a text that needs a companion (key facts, a contact, a figure, a short sum
 
 `two-columns` with the wide column for the text (8/4) and an inset `card` in the narrow one,
 stretched to the column's height. Equal columns (6/6) suit two comparable items. Everything stacks
-on mobile: the narrow column comes second, so don't put the essential there.
+on mobile: the narrow column comes second, so don't put the essential there. Balance the two
+columns: a short text beside a tall card leaves a void on desktop; lengthen the text, shorten the
+card, or center the text column vertically.
 
 **Key figures** (the narrow column of a page about data): compute three or four figures from the
 data with the aggregate or metric tools, never from the dataset count alone. Each is a large
 number (a `title` tagged `div`, size `h4`, color `primary`) over its label in a `text`; date
-them in a last line (« au 3 décembre 2026 »). Title the box with a `title` block, not the card's
+them in a last line (« au 3 décembre 2026 »). Each figure's label says what is counted, with its
+unit, and sits closer to its number than to the next figure. Title the box with a `title` block, not the card's
 `title` (not a heading), and set `keepTextSize` so its text is not smaller than the page's.
 
 ### FAQ and details
