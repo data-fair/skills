@@ -140,7 +140,9 @@ card, or center the text column vertically.
 data with the aggregate or metric tools, never from the dataset count alone. Each is a large
 number (a `title` tagged `div`, size `h4`, color `primary`) over its label in a `text`; date
 them in a last line (« au 3 décembre 2026 »). Each figure's label says what is counted, with its
-unit, and sits closer to its number than to the next figure. Title the box with a `title` block, not the card's
+unit, and sits closer to its number than to the next figure (number `mb` 0, label `mb` 3). Beside a
+text of one or two sentences, a card of three stacked figures is far taller: write the figures as
+a compact list in one `text` instead, or lengthen the text, so the columns end close together. Title the box with a `title` block, not the card's
 `title` (not a heading), and set `keepTextSize` so its text is not smaller than the page's.
 
 ### FAQ and details

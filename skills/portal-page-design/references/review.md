@@ -16,8 +16,9 @@ looks right.
   other themes can only be checked on the live page (see `references/themes-and-contrast.md`).
 - The preview's description says what a draft render leaves out (header, footer, grid columns,
   placeholder items). What it shows of datasets never tells what a visitor sees. Embedded maps and
-  charts may render blank: check them on the live page once published, or tell the user they
-  could not be checked.
+  charts may render blank: that blank is the capture, not a gap in the page; never hide, collapse
+  or move a chart for it. Check them on the live page once published, or tell the user they could
+  not be checked. Likewise grid cards that touch in the draft render are spaced on the live page.
 
 ## Check
 
@@ -36,6 +37,8 @@ looks right.
    decorative; no placeholder text remains. **What a visitor can see**: every dataset a block shows
    (a table, a card, a list of the latest datasets) and every embedded application must be public,
    or anonymous visitors get an empty section or an error while you and the user see it filled.
+   What the person asked for by name stays on the page even when private: making it public is the
+   first step of your hand-over.
    Check each one's visibility (`datafair_describe_dataset` with `response_format: detailed`
    gives `public` and `visibility`), and the text must not promise more (« ouvertes à tous ») than
    the visitor will get. If one is private, say so in your report: making it public is the user's
