@@ -182,8 +182,8 @@ save and preview again; tell the user what you checked and what the preview coul
 The last preview comes after the last edit: never report a page done, nor publish it, on a
 preview older than your latest change. A link or a button whose address the preview shows with
 `undefined` in it is broken: remove it. When you may publish and the person asked for the page
-online, publish once the review passes, then preview the published page (`draft: false`) on desktop
-and mobile before you tell them it is live: don't hand each choice back to them. Report only what
+online, publish once the review passes, then preview the published page (`draft: false`, and once with
+`anonymous: true`: what a visitor sees) on desktop and mobile before you tell them it is live: don't hand each choice back to them. Report only what
 you looked at.
 
 ## Examples

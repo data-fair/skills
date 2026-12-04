@@ -14,11 +14,11 @@ looks right.
 - Judge sizes and stacking on the screenshot, not by reasoning from the configuration. The
   accessibility snapshot shows the heading outline and the links. The preview shows one theme: the
   other themes can only be checked on the live page (see `references/themes-and-contrast.md`).
-- The preview's description says what a draft render leaves out (header, footer, grid columns,
+- The preview's description says what a draft render leaves out (header, footer,
   placeholder items). What it shows of datasets never tells what a visitor sees. Embedded maps and
   charts may render blank: that blank is the capture, not a gap in the page; never hide, collapse
   or move a chart for it. Check them on the live page once published, or tell the user they could
-  not be checked. Likewise grid cards that touch in the draft render are spaced on the live page.
+  not be checked.
 
 ## Check
 
@@ -42,7 +42,8 @@ looks right.
    Check each one's visibility (`datafair_describe_dataset` with `response_format: detailed`
    gives `public` and `visibility`), and the text must not promise more (« ouvertes à tous ») than
    the visitor will get. If one is private, say so in your report: making it public is the user's
-   decision, not the page's.
+   decision, not the page's. Once the page is published, render it with `draft: false` and
+   `anonymous: true` to see what a visitor gets.
 6. **The hurried visitor.** Read the first screen only, as someone who will leave in ten seconds:
    is the page's promise visible without scrolling, and is the final action obvious?
 
