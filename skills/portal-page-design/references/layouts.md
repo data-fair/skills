@@ -86,6 +86,8 @@ When: the home page, or a landing page whose promise must be read before scrolli
   below): use it only when the title alone is meant to carry the opening.
 - Image variant: an `image` block in banner mode (wide, cropped to 320 to 480 px high, loaded with
   high priority, marked decorative if it carries no information).
+- On a data portal's home, a `search` block under the subtitle answers « find the data » better
+  than a button to the catalog; keep one button to the catalog at most on the page.
 - Avoid: a paragraph in the hero, two buttons side by side, recoloring the hero's titles.
 
 ### Header band with breadcrumbs
@@ -128,7 +130,8 @@ own content.
 When: a text that needs a companion (key facts, a contact, a figure, a short summary).
 
 `two-columns` with the wide column for the text (8/4) and an inset `card` in the narrow one,
-stretched to the column's height. Equal columns (6/6) suit two comparable items. Everything stacks
+stretched to the column's height only when its content is about as tall as the text (otherwise
+aligned to the top, or it shows an empty box). Equal columns (6/6) suit two comparable items. Everything stacks
 on mobile: the narrow column comes second, so don't put the essential there. Balance the two
 columns: a short text beside a tall card leaves a void on desktop; lengthen the text, shorten the
 card, or center the text column vertically.
@@ -191,4 +194,7 @@ When: always ask what the final action is; give it one place.
   style; a portal that defines no such style (read its configuration first, see `portals-config`)
   renders it as a neutral button on the surface color, which reads as plain text. In that case
   turn off the portal style on this button (`usePortalConfig` off) and give it its own filled
-  `primary` style.
+  `primary` style (its color and variant, fields in `portals-pages`).
+- **A contact** in a side box or at the end of a page is the `contact` block (a form), or a link
+  to the portal's contact page: never a sentence with no address. Who receives its messages is in
+  `portals-pages`.

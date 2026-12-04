@@ -95,9 +95,11 @@ On a home or landing page it is also on the first screen (in the hero or right u
 only at the bottom. Keep one even when the data is not public yet: link it and say so (below).
 
 A page with several subjects (a thematic page) gives each subject the same strong shape: its
-explanation beside its key facts (two columns), then what the person asked for (its chart, its
-datasets). Jump links to the subjects go under the page title, and the closing call goes to the
-catalog filtered on the theme.
+explanation beside two or three key figures computed from its data (two columns), then what the
+person asked for (its chart, its datasets, each dataset a link with a one-line description of what
+it holds). A line of jump links to the subjects goes under the page title, and the closing call
+goes to the catalog filtered on the theme. Before you report, check the page has all three: the
+figures, the descriptions, the jump links.
 
 **Only what a visitor can see.** Before the outline features a dataset (a table, a card, a list
 of the latest datasets) or an application, check that it is public: `datafair_describe_dataset`
@@ -107,6 +109,8 @@ your rights, so they won't reveal it. Then:
 
 - what the person **asked for** by name (their chart, their datasets) goes on the page even when
   it is private, and making it public is the first thing you tell them is left to do;
+- the list of what to make public, in the hand-over, is exactly what the page shows: count it
+  from the page, not from the datasets you looked at;
 - what **you** choose to show goes in a data block (table, card, list) only when it is public;
   otherwise present it as a static summary written from its lines (counts, places, dates);
 - a home or data page always keeps a path to the data that works for any visitor: a `search`
@@ -121,7 +125,8 @@ datasets, maps and charts, « et bien d'autres ») comes from the datasets and a
 listed, never from the organization's services or a generic open data pitch. A figure computed
 from their lines (an aggregate, a metric) makes a point concrete; date it. Compute figures only
 from public data, or from data the person asked to show: a page published now never shows
-figures of private datasets. Never promise more
+figures of private datasets. A call toward the catalog says what it holds today, never « le
+catalogue vous attend » when nothing in it is public yet. Never promise more
 than a visitor will get (« données ouvertes à tous », « téléchargez la liste »): not in the page,
 not in its description, not in your replies to the user.
 
