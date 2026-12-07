@@ -16,7 +16,7 @@
           "type": "title",
           "uuid": "hero0002",
           "content": "The data of the territory",
-          "titleSize": "h3",
+          "titleSize": "h4",
           "titleTag": "h1",
           "centered": true,
           "bold": true
