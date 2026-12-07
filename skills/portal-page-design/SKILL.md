@@ -34,6 +34,13 @@ Block types are named here (`banner`, `responsive-grid`, `card`, `two-columns`,
 `expansion-panels`, `title`, `text`, `button`, `application`, `mermaid`…); look up their fields in
 `portals-pages` before writing them.
 
+**In the page editor**, as the assistant of the person who opened it, the same decisions apply with
+other tools: you edit the open page with the editor's own form tools (their skill says how), every
+change is saved to the draft at once, and the editor's preview tool renders that draft. You never
+create, attach or publish the page: the person (or their manager) validates the draft. Where this
+skill says « save the draft », your change is already saved; where it says « publish », tell the
+person what to press. The review below is yours all the same.
+
 ## What a page can and can't decide
 
 The look belongs to the portal, not to the page:
@@ -56,7 +63,6 @@ Fetch the portal's published configuration (see `portals-config`) and note:
 | Setting | Why it matters |
 | --- | --- |
 | header, and whether it shows the portal title | if it does, the layout already renders the page's `<h1>`: your page title takes the `h2` tag |
-| the home page header variant | the home may use a different header than other pages |
 | theme colors and fonts | the mood: a saturated `primary` hero suits some portals, not all |
 | `defaults` (cards and buttons) | cards and buttons inherit elevation, rounding and density from it; don't override them |
 | the navigation button style | a `button` follows it; with none defined, a `button` reads as plain text unless you give it its own filled style |
@@ -93,13 +99,22 @@ Avoid unless the content demands it:
 The final action of pass 1 is a block on the page (a `button` or a linked `card`), not a sentence.
 On a home or landing page it is also on the first screen (in the hero or right under it), not
 only at the bottom. Keep one even when the data is not public yet: link it and say so (below).
+What the person asks to **put forward** (a page, a dataset, an event) also goes on the first
+screen, right under the hero, before any list: never at the bottom of the page.
+
+**Every section the person asked for stays.** When the real details are unknown (hours, prices,
+how to register, who to contact), keep the section and write true general answers that say where
+to find the information (the service, the organiser, the commune's website), then list in the
+hand-over what to fill in. Never invent the details, and never propose dropping a requested
+section for want of them.
 
 A page with several subjects (a thematic page) gives each subject the same strong shape: its
 explanation beside two or three key figures computed from its data (two columns), then what the
 person asked for (its chart, its datasets, each dataset a link with a one-line description of what
 it holds). A line of jump links to the subjects goes under the page title, and the closing call
-goes to the catalog filtered on the theme. Before you report, check the page has all three: the
-figures, the descriptions, the jump links.
+goes to the catalog filtered on the theme, when that catalog shows visitors something; otherwise to
+the dataset's page or a contact. Before you report, check the page has all three: the figures, the
+descriptions, the jump links.
 
 **Only what a visitor can see.** Before the outline features a dataset (a table, a card, a list
 of the latest datasets) or an application, check that it is public: `datafair_describe_dataset`
@@ -108,11 +123,16 @@ and to the user, and shows nothing or an error to the portal's visitors; the pre
 your rights, so they won't reveal it. Then:
 
 - what the person **asked for** by name (their chart, their datasets) goes on the page even when
-  it is private, and making it public is the first thing you tell them is left to do;
+  it is private, and making it public is the first thing you tell them is left to do. A data
+  block of it (table, card) stays empty for visitors until then: also write what it holds into
+  the page as text a visitor reads in any case (its key figures, dated, and the listing the person
+  wants, from its lines), with a button to its page;
 - the list of what to make public, in the hand-over, is exactly what the page shows: count it
   from the page, not from the datasets you looked at;
 - what **you** choose to show goes in a data block (table, card, list) only when it is public;
-  otherwise present it as a static summary written from its lines (counts, places, dates);
+  otherwise present it as a static summary written from its lines (counts, places, dates). A
+  list of the latest datasets on a home page is such a choice: with no public dataset, leave it
+  out and keep the search and the link to the catalog;
 - a home or data page always keeps a path to the data that works for any visitor: a `search`
   block or a link to the catalog, never removed for want of public data;
 - a link to one private dataset's page answers a visitor with a refusal: only in a draft handed
@@ -171,13 +191,25 @@ and the minimal theme check are in
 
 ## Visual review
 
-A page is not done when it validates; it is done when it looks right. After saving the draft, call
-`portals_preview_portal_page` twice, on desktop and on mobile, each on the full page (a capture of
-the top alone misses most of it), and look at the screenshots and the accessibility snapshot: check
-hierarchy, rhythm, overflow and contrast, then read the page as a hurried visitor. Do it before
-your first report, and read the checklist [references/review.md](references/review.md) first. Fix,
-save and preview again; tell the user what you checked and what the preview could not show (the
-`dark` and high-contrast themes among them).
+A page is not done when it validates; it is done when it looks right. Read the checklist
+[references/review.md](references/review.md) before your first preview. Then loop, before your
+first report:
+
+1. Preview the saved draft twice, on desktop and on mobile, each on the full page (a capture of the
+   top alone misses most of it): `portals_preview_portal_page`, or the editor's preview tool.
+2. Look at each screenshot and the accessibility snapshot, and list every flaw:
+   - **hierarchy**: one title per section, no level skipped, the page title the largest;
+   - **rhythm**: no block glued to the next (a hero or band with no bottom margin above a title is
+     the usual one), text aligned like its title;
+   - **overflow**: on mobile, no title over three lines (reduce its size), nothing cut or scrolling
+     sideways;
+   - **contrast**: text on a colored background left to the theme;
+   - **the hurried visitor**: the first screen shows the promise, the way to the data and what the
+     person asked to put forward; every requested section is there; the final action is a block.
+3. Fix every flaw, save, and go back to 1. Stop when a full pass on both viewports finds none.
+
+Tell the user what you checked and what the preview could not show (the `dark` and high-contrast
+themes; closed panels; in a draft, a linked card's destination).
 
 The last preview comes after the last edit: never report a page done, nor publish it, on a
 preview older than your latest change. A link or a button whose address the preview shows with
