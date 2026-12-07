@@ -206,7 +206,9 @@ first report:
    - **contrast**: text on a colored background left to the theme;
    - **the hurried visitor**: the first screen shows the promise, the way to the data and what the
      person asked to put forward; every requested section is there; the final action is a block.
-3. Fix every flaw, save, and go back to 1. Stop when a full pass on both viewports finds none.
+3. Fix every flaw, save, and go back to 1. Stop when a full pass on both viewports finds none. A
+   flaw you noticed is fixed, not reported as acceptable (« big, but it fits » is a flaw): the
+   first preview of a new page almost always has some.
 
 Tell the user what you checked and what the preview could not show (the `dark` and high-contrast
 themes; closed panels; in a draft, a linked card's destination).
@@ -226,7 +228,8 @@ carries the page's `<h1>` in its first title: if the portal header shows the por
 that title's tag to `h2` and every other title's tag one level down.
 
 - [examples/home-with-hero.json](examples/home-with-hero.json): a home page. A full-width hero on
-  `primary` with the page title, a full-width `surface` section opened by a lined section title
+  `primary` with the page title (its `mb: 0` holds only because a full-width band follows it: give
+  it `mb` 6 to 8 before anything else), a full-width `surface` section opened by a lined section title
   (the band itself is a very soft break, invisible in high contrast) with a 3-column grid of linked
   cards that follow the portal's `defaults`, then the main action as a filled linked card on
   `primary`, alone in a centered 2-column grid.
