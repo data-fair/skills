@@ -38,6 +38,9 @@ that narrows the content, on mobile (and on full-width pages) a floating button.
   automatically: don't add margins to "stick" a hero to the top.
 - The last text before a grid, a card or a button keeps its bottom margin: `mb: 0` there glues
   them.
+- A full-width band (hero, section band) takes `mb: 0` only when another full-width band follows:
+  their paddings space them. Followed by anything else (a title, a grid, a card), give the band
+  `mb` 6 to 8, or the next block touches it.
 - Blocks glued together read as an unfinished page; 64 px gaps everywhere read as a template. Vary
   the rhythm to show the structure: tight inside a section, wide between sections.
 
@@ -51,6 +54,9 @@ that narrows the content, on mobile (and on full-width pages) a floating button.
 | `h4` | 34 px | a long page title, a strong section title |
 | `h5` | 24 px | a regular section title |
 | `h6` | 20 px | a card title, a subsection |
+
+The sizes do not shrink on small screens: on a phone (390 px), `h3` holds about a dozen
+characters a line. A hero or page title longer than two or three words takes `h4` at most.
 
 Size and tag are separate: a hero can look `h2` and be tagged `h1`; a section can look `h5` and be
 tagged `h2`. One `<h1>` per page, and none if the portal header already shows the portal title.
